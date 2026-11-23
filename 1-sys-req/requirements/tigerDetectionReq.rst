@@ -494,6 +494,24 @@ Monitoring and Capability Requirements
    checks and the low-thermal-contrast limitation assessed in follow-up Case C2.
    Completion of the runtime measure does not establish residual-risk acceptance.
 
+.. req:: Sensor Supply Supervision and Fault Reporting
+   :id: TDS_SEN_008
+   :status: open
+   :tags: sensor;power;monitoring
+   :safety_level: B
+   :refines: TDS_SEN_005
+   :verification_method: analysis;test
+
+   Each RGB camera, LiDAR and infrared sensor shall supervise the supply rails
+   needed for valid measurements. When a supervised rail leaves its specified
+   operating range, the sensor shall mark affected measurements invalid and
+   report a supply fault to the perception compute unit over its protected
+   status interface while communication is available.
+
+   If the fault causes a reset or prevents the sensor from reporting, the
+   compute unit shall treat missing or stale channel status as unavailable
+   within the channel-loss detection time specified by :need:`TDS_SEN_005`.
+
 .. req:: Operating Condition Monitoring
    :id: TDS_ODD_001
    :status: open
