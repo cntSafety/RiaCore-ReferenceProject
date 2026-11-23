@@ -1,8 +1,5 @@
 [
-{"attributes":{},"metamodel":"MONITORING_ANALYSIS","namespace":"Sys_Monitoring_Analysis","relationship":"has_safety_tasks","source_stable_id":"2f4c192f-178b-4b35-a9a3-12d07f3fea45","target_stable_id":"3c5a8d0a-9cef-4601-8126-f0d666488ae4"},
-{"attributes":{},"metamodel":"MONITORING_ANALYSIS","namespace":"Sys_Monitoring_Analysis","relationship":"has_safety_tasks","source_stable_id":"2f4c192f-178b-4b35-a9a3-12d07f3fea45","target_stable_id":"88c2d525-1c1b-454f-9771-fa4db3ef1509"},
-{"attributes":{},"metamodel":"MONITORING_ANALYSIS","namespace":"Sys_Monitoring_Analysis","relationship":"has_safety_tasks","source_stable_id":"3b4d0b60-d9c6-442b-9129-ef23d6af7533","target_stable_id":"88c2d525-1c1b-454f-9771-fa4db3ef1509"},
-{"attributes":{},"metamodel":"MONITORING_ANALYSIS","namespace":"Sys_Monitoring_Analysis","relationship":"has_safety_tasks","source_stable_id":"40e9ebb2-ee98-47a1-b588-112c7d181af7","target_stable_id":"88c2d525-1c1b-454f-9771-fa4db3ef1509"},
-{"attributes":{},"metamodel":"MONITORING_ANALYSIS","namespace":"Sys_Monitoring_Analysis","relationship":"has_safety_tasks","source_stable_id":"c4d32d3b-f4e3-47ee-a36a-66b1c93264bf","target_stable_id":"3c5a8d0a-9cef-4601-8126-f0d666488ae4"},
-{"attributes":{},"metamodel":"MONITORING_ANALYSIS","namespace":"Sys_Monitoring_Analysis","relationship":"has_safety_tasks","source_stable_id":"c5b1554a-0c20-4699-8df9-ba07caf286ff","target_stable_id":"88c2d525-1c1b-454f-9771-fa4db3ef1509"}
+{"attributes":{},"metamodel":"MONITORING_ANALYSIS","namespace":"Sys_Monitoring_Analysis","relationship":"has_safety_tasks","source_stable_id":"086659ae-f087-4ad5-a4de-0c223df77073","target_stable_id":"d528276b-b711-487f-8cdf-d67aabb92124"},
+{"attributes":{},"metamodel":"MONITORING_ANALYSIS","namespace":"Sys_Monitoring_Analysis","relationship":"has_safety_tasks","source_stable_id":"6a1ea8b1-a2a5-4120-a82c-e96887997ee9","target_stable_id":"ffa12b1b-bda6-4fb3-8d9a-f72409e7c58e"},
+{"attributes":{},"metamodel":"MONITORING_ANALYSIS","namespace":"Sys_Monitoring_Analysis","relationship":"has_safety_tasks","source_stable_id":"d333de0f-683e-4743-8bcb-2e46d2f2f2d7","target_stable_id":"d528276b-b711-487f-8cdf-d67aabb92124"}
 ]

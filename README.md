@@ -12,6 +12,13 @@ vehicle transports the team's equipment and carries camera and lidar sensors to
 detect approaching tigers and warn the explorers. The illustration shows this
 basic concept; the project also explores additional sensing and safety measures.
 
+## Version compatibility
+
+The ready-made `5-safety` workspace requires **RiaCore v0.7** and uses workspace
+schema `2.0.0`. Use the v0.7 build that supports this schema. Other RiaCore
+versions are unsupported for this snapshot, and builds that read only schema
+`1.x` will refuse to open it.
+
 ## Layout
 
 | folder | contents |

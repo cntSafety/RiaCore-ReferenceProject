@@ -1,0 +1,5 @@
+[
+{"category":"ucm:Artifact","category_metamodel":"RIA_UCM","namespace":"Tiger_Safety_Goals","normalized_attributes":{"identifier":"requirements/tigerSafetyGoals","kind":"need_document","name":"requirements/tigerSafetyGoals","qualified_name":"/doc/requirements/tigerSafetyGoals"},"stable_path":"/doc/requirements/tigerSafetyGoals"},
+{"category":"ucm:Container","category_metamodel":"RIA_UCM","namespace":"Tiger_Safety_Goals","normalized_attributes":{"identifier":"requirements/tigerSafetyGoals","kind":"need_document","name":"requirements/tigerSafetyGoals","qualified_name":"/doc/requirements/tigerSafetyGoals"},"stable_path":"/doc/requirements/tigerSafetyGoals"},
+{"category":"ucm:Requirement","category_metamodel":"RIA_UCM","namespace":"Tiger_Safety_Goals","normalized_attributes":{"identifier":"TDS_SAF_001","kind":"need_req","name":"Tiger Detection Safety Goal","qualified_name":"/need/TDS_SAF_001","text":"The system shall detect approaching tigers and warn personnel in\nsufficient time to allow evasive action. The probability of an\nundetected encounter shall not exceed ``P_undetected_encounter``."},"stable_path":"/need/TDS_SAF_001"}
+]
