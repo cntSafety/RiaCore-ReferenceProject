@@ -1,5 +1,5 @@
 [
-{"attributes":{},"metamodel":"MONITORING_ANALYSIS","namespace":"Sys_Monitoring_Analysis","relationship":"has_safety_tasks","source_stable_id":"15526402-fc21-4173-bd52-ffcff3969695","target_stable_id":"98d9869b-c95c-4a9f-a327-d3e4967ff4fd"},
-{"attributes":{},"metamodel":"MONITORING_ANALYSIS","namespace":"Sys_Monitoring_Analysis","relationship":"has_safety_tasks","source_stable_id":"a7c4e489-8b45-46f5-94e4-44fb59f25299","target_stable_id":"fd1195e5-c5f2-4276-9c78-1ad61a96ec86"},
-{"attributes":{},"metamodel":"MONITORING_ANALYSIS","namespace":"Sys_Monitoring_Analysis","relationship":"has_safety_tasks","source_stable_id":"f47c3b46-2946-4658-95a4-0ab3a16cbfa2","target_stable_id":"98d9869b-c95c-4a9f-a327-d3e4967ff4fd"}
+{"attributes":{},"metamodel":"MONITORING_ANALYSIS","namespace":"Sys_Monitoring_Analysis","relationship":"has_safety_tasks","source_stable_id":"086659ae-f087-4ad5-a4de-0c223df77073","target_stable_id":"d528276b-b711-487f-8cdf-d67aabb92124"},
+{"attributes":{},"metamodel":"MONITORING_ANALYSIS","namespace":"Sys_Monitoring_Analysis","relationship":"has_safety_tasks","source_stable_id":"6a1ea8b1-a2a5-4120-a82c-e96887997ee9","target_stable_id":"ffa12b1b-bda6-4fb3-8d9a-f72409e7c58e"},
+{"attributes":{},"metamodel":"MONITORING_ANALYSIS","namespace":"Sys_Monitoring_Analysis","relationship":"has_safety_tasks","source_stable_id":"d333de0f-683e-4743-8bcb-2e46d2f2f2d7","target_stable_id":"d528276b-b711-487f-8cdf-d67aabb92124"}
 ]

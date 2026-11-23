@@ -3,6 +3,8 @@
 logs/
 
 # Database files
+/db.riag
+/db.riag.wal
 db
 db.wal
 *.db

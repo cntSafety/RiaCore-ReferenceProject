@@ -1,7 +1,7 @@
 {
   "cross_namespace_hashes": {
-    "cross_namespace/RIA_UNIV_CROSSNS_INSTANCE_REL.json": "sha256:203a7d78a3db7d91b477377b6ee3be229b0595c657bd6e400a12015833c63111",
-    "cross_namespace/RIA_UNIV_CrossNSRelationshipInstance.json": "sha256:e426a36adc513334d0150b77bb4ce4444b9e30ea75ca244c4c278458b8cdf64c",
+    "cross_namespace/RIA_UNIV_CROSSNS_INSTANCE_REL.json": "sha256:214c11726500fc6775bc9802c397322c02f85346855a61ea6b78036df8fbf9c3",
+    "cross_namespace/RIA_UNIV_CrossNSRelationshipInstance.json": "sha256:2ef07159e7efe44744696cfd9369f507743e9cd923a0ac1f787c238e091d3815",
     "cross_namespace/RIA_UNIV_NSR_SOURCE.json": "sha256:37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
     "cross_namespace/RIA_UNIV_NSR_TARGET.json": "sha256:37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
     "cross_namespace/RIA_UNIV_NamespaceRelation.json": "sha256:37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
@@ -78,16 +78,16 @@
     "Sys_Design_Analysis/categories/RIA_UNIV_CategorizationSnapshot.json": 0,
     "Sys_Design_Analysis/categories/RIA_UNIV_CategoryLink.json": 0,
     "Sys_Design_Analysis/categories/RIA_UNIV_RelCategoryLink.json": 0,
-    "Sys_Design_Analysis/concepts/malfunction.json": 10,
+    "Sys_Design_Analysis/concepts/malfunction.json": 12,
     "Sys_Design_Analysis/concepts/review_item.json": 1,
-    "Sys_Design_Analysis/concepts/risk_rating.json": 10,
+    "Sys_Design_Analysis/concepts/risk_rating.json": 12,
     "Sys_Design_Analysis/concepts/safety_note.json": 3,
     "Sys_Design_Analysis/concepts/safety_task.json": 4,
     "Sys_Design_Analysis/concepts/tag.json": 2,
     "Sys_Design_Analysis/relationships/has_review.json": 1,
-    "Sys_Design_Analysis/relationships/has_risk_rating.json": 10,
+    "Sys_Design_Analysis/relationships/has_risk_rating.json": 12,
     "Sys_Design_Analysis/relationships/has_safety_tasks.json": 6,
-    "Sys_Design_Analysis/relationships/propagates_to.json": 4,
+    "Sys_Design_Analysis/relationships/propagates_to.json": 5,
     "Sys_Monitoring_Analysis/categories/RIA_UNIV_CategorizationSnapshot.json": 0,
     "Sys_Monitoring_Analysis/categories/RIA_UNIV_CategoryLink.json": 0,
     "Sys_Monitoring_Analysis/categories/RIA_UNIV_RelCategoryLink.json": 0,
@@ -180,8 +180,8 @@
     "Tiger_Safety_Goals/concepts/need_document.json": 1,
     "Tiger_Safety_Goals/concepts/need_req.json": 1,
     "Tiger_Safety_Goals/relationships/contains_need.json": 1,
-    "cross_namespace/RIA_UNIV_CROSSNS_INSTANCE_REL.json": 204,
-    "cross_namespace/RIA_UNIV_CrossNSRelationshipInstance.json": 204,
+    "cross_namespace/RIA_UNIV_CROSSNS_INSTANCE_REL.json": 207,
+    "cross_namespace/RIA_UNIV_CrossNSRelationshipInstance.json": 207,
     "cross_namespace/RIA_UNIV_NSR_SOURCE.json": 0,
     "cross_namespace/RIA_UNIV_NSR_TARGET.json": 0,
     "cross_namespace/RIA_UNIV_NamespaceRelation.json": 0,
@@ -205,7 +205,7 @@
     "sourcemaster/RIA_SRC_RUN_FOR.json": 5,
     "sourcemaster/RIA_SRC_Source.json": 5,
     "sourcemaster/RIA_SRC_TARGETS_NS.json": 5,
-    "universe/RIA_UNIV_CanvasLayout.json": 0,
+    "universe/RIA_UNIV_CanvasLayout.json": 9,
     "universe/RIA_UNIV_NamespaceConnection.json": 13,
     "universe/RIA_UNIV_VIEW_CATEGORIZEDBY.json": 0,
     "universe/RIA_UNIV_VIEW_DEFINEDBY.json": 5,
@@ -225,15 +225,15 @@
     "SysMLv2": "0.4.3"
   },
   "namespace_hashes": {
-    "SOTIF_Analysis": "sha256:02bbb6f66ce9d58cb620d5e8334e4073f2ec2d1a53ab3f349554bae32959ec3c",
-    "SW_Arch_Arxml_Tiger_Detection": "sha256:383d8dfcd9770f5c4b4bd7938c6c6279ce6d4cd014f8843e19032be313572395",
-    "SW_Req_Tiger_Detection": "sha256:fac33d6bfbfc5ece6cd6acdc9226fe65a2c9fcf15a57828606e7e7dab22f8c52",
-    "SW_Safety_Analysis": "sha256:802da0f038fb12b064c3a579e0c042747ebd96399b2537b8f881ca18cb1cf5cc",
-    "Sys_Design_Analysis": "sha256:db7ffa9d5f35d871fc0cc43a9bd5bab3f9eb256a1d0f5bb807e33d23f4eba50c",
-    "Sys_Monitoring_Analysis": "sha256:63e50571c9092d403fce9f92531de936d4ecc82a6d829f866b3b8c972285504d",
-    "Sys_Req_Tiger_Detection": "sha256:73265cbb327eb12224ef6051d44d244986533fae5d1c87dcd7e6c5ef4f2ce8c2",
-    "System_Model_Tiger_Detection": "sha256:05255edcf0adf66d42169dc109bcab1eec1fc225478ef68354cae155af29befd",
-    "Tiger_Safety_Goals": "sha256:14d246d212beffa92325e9bf39f03a11057155e493e1d01414bb6298dffe578b"
+    "SOTIF_Analysis": "sha256:d7c0c82a30ee4ae378d471d49b788a8a0424e502a0e380439c41b5713b56189d",
+    "SW_Arch_Arxml_Tiger_Detection": "sha256:cff2b42c6470541a667eadbe8f64302fb2b5938a5331135ebd8922bfe4a8e12e",
+    "SW_Req_Tiger_Detection": "sha256:ce303219a153c9a13aecdb1c149e500ed22833603363729b43c482b6e1fc5b60",
+    "SW_Safety_Analysis": "sha256:8cf9077974b01c0ffc444ed2fb0377cf888cc28fb76be4d7a06de0c779b56d23",
+    "Sys_Design_Analysis": "sha256:30551cc0600b790cac344ee5494b52d2e897a4dae8669a61880cdc3dc6600189",
+    "Sys_Monitoring_Analysis": "sha256:fc710747493953533dd211cff837ed28c2a6a29956d748c2fc552abfcc8ce1c6",
+    "Sys_Req_Tiger_Detection": "sha256:6bb9754d697168c4aafc50f5b22609a25e42999671464f48e5a184614b47d40f",
+    "System_Model_Tiger_Detection": "sha256:11f4f23a9fdb8fa60cd83524917ddf324bd9ece95d1ba0372ad30913c9f3a5f3",
+    "Tiger_Safety_Goals": "sha256:8dc84b0d8cdbfcf56655d393d97450e5ef1d5636b7c8457b19e0b4156874d4d9"
   },
   "namespaces": [
     {
@@ -311,13 +311,13 @@
   ],
   "schema_version": "2.0.0",
   "sourcemaster_hashes": {
-    "sourcemaster/RIA_SRC_ImportRun.json": "sha256:1690e0ecee4c79ec900142fababf0fa35d5c22d2bb24669d382fbd4d7deae504",
-    "sourcemaster/RIA_SRC_RUN_FOR.json": "sha256:2e9106f1ec0b4dee40881a3d53d47b835bebbad7948e6592721df727feb02ed8",
-    "sourcemaster/RIA_SRC_Source.json": "sha256:56ebc91a78c07e83362f291205d229e9c3b1185e9e590813a9e4c754b4860500",
+    "sourcemaster/RIA_SRC_ImportRun.json": "sha256:2fdbb20365778b63147a9558a828f2f40b75f1d5d7e3755a37adf52132f72bc3",
+    "sourcemaster/RIA_SRC_RUN_FOR.json": "sha256:7e4837eefa4e8ea799e2b657704bde748d748243c18b94348679205ab5e14304",
+    "sourcemaster/RIA_SRC_Source.json": "sha256:b60e2dc37bd682cf3ab99a3164082eab748cebb3dea71f130b79b149976cca9a",
     "sourcemaster/RIA_SRC_TARGETS_NS.json": "sha256:d38234d186a69e4dc5e24ab2c052814724c73272cb8e18250e2a132c41f7b653"
   },
   "universe_hashes": {
-    "universe/RIA_UNIV_CanvasLayout.json": "sha256:37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "universe/RIA_UNIV_CanvasLayout.json": "sha256:0d45241860f552a56ee1f5378124777a94a19e0b3d39f5bdcaec8a7fcf6a8f8a",
     "universe/RIA_UNIV_NamespaceConnection.json": "sha256:2ddd573de8c4c510499d7d752e767a21ac778116e13f62c49994b0715f9e52de",
     "universe/RIA_UNIV_VIEW_CATEGORIZEDBY.json": "sha256:37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
     "universe/RIA_UNIV_VIEW_DEFINEDBY.json": "sha256:62bcd1a363a730ddae9d23cc76f0edd015e9614dd40ed1fe590286f19dbaaa78",

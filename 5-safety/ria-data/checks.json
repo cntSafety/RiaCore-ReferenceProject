@@ -261,7 +261,10 @@
       ],
       "category": "ASIL consistency",
       "metamodel": [
-        "SAFETY_ANALYSIS"
+        "SAFETY_ANALYSIS",
+        "SYSTEM_SAFETY_ANALYSIS",
+        "MONITORING_ANALYSIS",
+        "SOTIF_ANALYSIS"
       ],
       "active": true
     },
@@ -286,7 +289,10 @@
       ],
       "category": "ASIL consistency",
       "metamodel": [
-        "SAFETY_ANALYSIS"
+        "SAFETY_ANALYSIS",
+        "SYSTEM_SAFETY_ANALYSIS",
+        "MONITORING_ANALYSIS",
+        "SOTIF_ANALYSIS"
       ],
       "active": true
     },
