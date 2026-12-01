@@ -1,0 +1,3 @@
+[
+{"attributes":{"approach_description":"The model separates sensor acquisition, fusion, detection and warning into SW components.","approach_kind":"Pattern","approach_rationale":"Clear component responsibilities and explicit interfaces support independent evolution.","has_name":"Separate acquisition, fusion and warning","stable_path":"0403876c-a49b-4b81-8349-0f21b5ad9662","uuid":"0403876c-a49b-4b81-8349-0f21b5ad9662"},"concept":"architectural_approach","metamodel":"ARCHITECTURE_ANALYSIS","namespace":"SW_Architecture_Analysis"}
+]

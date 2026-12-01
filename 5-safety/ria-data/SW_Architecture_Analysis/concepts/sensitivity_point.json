@@ -1,0 +1,3 @@
+[
+{"attributes":{"has_name":"Sensor data freshness and pipeline latency","sp_description":"End-to-end warning time depends on input freshness, scheduling and processing times.","sp_property":"Age and delivery latency of inputs at fusion","stable_path":"9e8eff50-4f1c-459c-a157-9132c77c77a9","uuid":"9e8eff50-4f1c-459c-a157-9132c77c77a9"},"concept":"sensitivity_point","metamodel":"ARCHITECTURE_ANALYSIS","namespace":"SW_Architecture_Analysis"}
+]

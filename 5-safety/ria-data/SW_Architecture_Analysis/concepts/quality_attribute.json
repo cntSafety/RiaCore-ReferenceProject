@@ -1,0 +1,5 @@
+[
+{"attributes":{"has_name":"Detection availability","stable_path":"d8d7b611-08e0-4268-8eeb-676cf54c3304","uuid":"d8d7b611-08e0-4268-8eeb-676cf54c3304"},"concept":"quality_attribute","metamodel":"ARCHITECTURE_ANALYSIS","namespace":"SW_Architecture_Analysis"},
+{"attributes":{"has_name":"Maintainability","stable_path":"1a1e0ea9-f4e1-483e-9a8b-6a8a63bb0be1","uuid":"1a1e0ea9-f4e1-483e-9a8b-6a8a63bb0be1"},"concept":"quality_attribute","metamodel":"ARCHITECTURE_ANALYSIS","namespace":"SW_Architecture_Analysis"},
+{"attributes":{"has_name":"Timely warning","stable_path":"6aad77f0-182e-44e5-a8fb-4114395f1aff","uuid":"6aad77f0-182e-44e5-a8fb-4114395f1aff"},"concept":"quality_attribute","metamodel":"ARCHITECTURE_ANALYSIS","namespace":"SW_Architecture_Analysis"}
+]

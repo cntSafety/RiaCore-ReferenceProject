@@ -1,7 +1,7 @@
 [
-{"attributes":{},"metamodel":"SOTIF_ANALYSIS","namespace":"SOTIF_Analysis","relationship":"propagates_to","source_stable_id":"8691af98-0cfb-40a5-a188-de09a1028c42","target_stable_id":"37c73eb1-c8b0-47d3-b553-e93cadbad76d"},
-{"attributes":{},"metamodel":"SOTIF_ANALYSIS","namespace":"SOTIF_Analysis","relationship":"propagates_to","source_stable_id":"8691af98-0cfb-40a5-a188-de09a1028c42","target_stable_id":"7f1f6b99-4efa-42c3-b64e-4d0caf082986"},
-{"attributes":{},"metamodel":"SOTIF_ANALYSIS","namespace":"SOTIF_Analysis","relationship":"propagates_to","source_stable_id":"8691af98-0cfb-40a5-a188-de09a1028c42","target_stable_id":"f2d9e69e-fba8-49ac-b6e3-5b95cea3bfe6"},
-{"attributes":{},"metamodel":"SOTIF_ANALYSIS","namespace":"SOTIF_Analysis","relationship":"propagates_to","source_stable_id":"93982efb-981a-4c3a-bf9d-abbe37349c37","target_stable_id":"7dce1837-f385-4eef-9fd8-18e382aed2f2"},
-{"attributes":{},"metamodel":"SOTIF_ANALYSIS","namespace":"SOTIF_Analysis","relationship":"propagates_to","source_stable_id":"fd4f33ae-c469-4244-bae0-334a6d970d61","target_stable_id":"2fa0e08c-1596-44ef-9b19-f70370a940f5"}
+{"attributes":{},"metamodel":"SOTIF_ANALYSIS","namespace":"SOTIF_Analysis","relationship":"propagates_to","source_stable_id":"207e3fd0-dcb5-4113-bfaf-e8ed67cf42b3","target_stable_id":"5138308a-7f08-4ff1-aaf2-80bdb1636f1c"},
+{"attributes":{},"metamodel":"SOTIF_ANALYSIS","namespace":"SOTIF_Analysis","relationship":"propagates_to","source_stable_id":"87dea141-4551-46dd-81d3-3a2bdef2825c","target_stable_id":"11f3b282-6054-48b6-890a-8e6ab2e29773"},
+{"attributes":{},"metamodel":"SOTIF_ANALYSIS","namespace":"SOTIF_Analysis","relationship":"propagates_to","source_stable_id":"87dea141-4551-46dd-81d3-3a2bdef2825c","target_stable_id":"78376458-251b-4ca1-ba5d-32613918e44c"},
+{"attributes":{},"metamodel":"SOTIF_ANALYSIS","namespace":"SOTIF_Analysis","relationship":"propagates_to","source_stable_id":"87dea141-4551-46dd-81d3-3a2bdef2825c","target_stable_id":"a7ffc0d3-5a55-49bb-8cd1-c6bae605ae35"},
+{"attributes":{},"metamodel":"SOTIF_ANALYSIS","namespace":"SOTIF_Analysis","relationship":"propagates_to","source_stable_id":"f79ab7b3-8f5c-4dd9-b333-e865cd45863c","target_stable_id":"50fde344-aa08-43b2-a9f8-ecfa79e23132"}
 ]

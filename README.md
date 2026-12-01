@@ -18,6 +18,8 @@ The ready-made `5-safety` workspace requires **RiaCore v0.7** and uses workspace
 schema `2.0.0`. Use the v0.7 build that supports this schema. Other RiaCore
 versions are unsupported for this snapshot, and builds that read only schema
 `1.x` will refuse to open it.
+The architecture analysis additionally requires a RiaCore build that includes
+the `architecture-analysis-core` profile and Architecture Analysis editor.
 
 ## Layout
 
@@ -41,5 +43,13 @@ For build setup and usage, see the [build scripts README](build_scripts/README.m
 
 Alternatively, open the ready-made workspace in `5-safety` directly using
 **File → Open Workspace** and continue the training from there.
+
+The workspace also includes **SW_Architecture_Analysis**, an illustrative
+scenario-based analysis of the AUTOSAR software architecture. Explore the
+driver, quality attributes, scenarios, architecture concept, sensitivity point,
+trade-off and risks in the Architecture Analysis editor. The example timing
+targets are proposed for discussion, not agreed requirements or measurements;
+the scenarios remain unevaluated pending stakeholder agreement and testing.
+The analysis is a training example and does not constitute a safety approval.
 
 ![RiaCore start screen](start_screen.png)

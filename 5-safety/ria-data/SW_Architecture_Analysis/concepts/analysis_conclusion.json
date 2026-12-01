@@ -1,0 +1,3 @@
+[
+{"attributes":{"conclusion_text":"The model shows separated acquisition, fusion, detection and warning interfaces. Timing and degraded-mode behaviour remain unverified; agree targets and test both scenarios. This example is not a safety approval.","conclusion_verdict":"Further evidence needed","has_name":"Software architecture analysis conclusion","stable_path":"15728a08-53ef-4480-b40f-689d9e1bfb8e","uuid":"15728a08-53ef-4480-b40f-689d9e1bfb8e"},"concept":"analysis_conclusion","metamodel":"ARCHITECTURE_ANALYSIS","namespace":"SW_Architecture_Analysis"}
+]

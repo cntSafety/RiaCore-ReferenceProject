@@ -1,6 +1,6 @@
 [
-{"attributes":{},"metamodel":"SAFETY_ANALYSIS","namespace":"SW_Safety_Analysis","relationship":"has_review","source_stable_id":"6b35abb9-bb20-4017-8cb2-41c754c34bdf","target_stable_id":"a9458668-ce4d-445f-83a4-e48972f72748"},
-{"attributes":{},"metamodel":"SAFETY_ANALYSIS","namespace":"SW_Safety_Analysis","relationship":"has_review","source_stable_id":"741558b6-f1cf-4666-ad3e-55ba35929e51","target_stable_id":"5d280a7d-e774-47aa-a112-a304ca022d7a"},
-{"attributes":{},"metamodel":"SAFETY_ANALYSIS","namespace":"SW_Safety_Analysis","relationship":"has_review","source_stable_id":"b48ee8fe-f111-4955-8de0-35191777c6cd","target_stable_id":"607209d1-3b76-41d0-bc3a-9559e8747668"},
-{"attributes":{},"metamodel":"SAFETY_ANALYSIS","namespace":"SW_Safety_Analysis","relationship":"has_review","source_stable_id":"dc396640-92a4-4ce2-8404-c0049b9fa143","target_stable_id":"25a85adf-4d32-4cce-9458-e6dfe96e1d84"}
+{"attributes":{},"metamodel":"SAFETY_ANALYSIS","namespace":"SW_Safety_Analysis","relationship":"has_review","source_stable_id":"0ccd5c6e-b189-474b-999f-58ac64f978bc","target_stable_id":"857a1ad5-69cd-4561-ac41-642bcc483f73"},
+{"attributes":{},"metamodel":"SAFETY_ANALYSIS","namespace":"SW_Safety_Analysis","relationship":"has_review","source_stable_id":"33b4170b-7858-4cd6-929c-1920641341a2","target_stable_id":"d951cc56-9044-4ebc-8d28-9d64817e6020"},
+{"attributes":{},"metamodel":"SAFETY_ANALYSIS","namespace":"SW_Safety_Analysis","relationship":"has_review","source_stable_id":"69c27a27-bebe-41f2-af7f-d740e96d86b3","target_stable_id":"e9095715-05eb-4a92-8cfc-0a7d39cd8e57"},
+{"attributes":{},"metamodel":"SAFETY_ANALYSIS","namespace":"SW_Safety_Analysis","relationship":"has_review","source_stable_id":"f8c07ce6-9145-43bc-b3ab-88004ba9ce0b","target_stable_id":"19639940-8017-43c6-af3e-9eda8ab2d40d"}
 ]

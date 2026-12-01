@@ -431,6 +431,370 @@
         "SOTIF_ANALYSIS"
       ],
       "active": true
+    },
+    {
+      "id": "aa-c01-driver-not-addressed",
+      "name": "AA-C01: Business driver not addressed by any quality attribute",
+      "description": "Business drivers that no quality attribute addresses (no addresses_driver link). Link a quality attribute of the utility tree to the driver, or remove the driver.",
+      "severity": "Warning",
+      "query": "MATCH (d:RIA_UNIV_ConceptInstance) WHERE namespace(d) = $engineNamespace AND d.concept = 'business_driver' AND NOT EXISTS { MATCH (r1:RIA_UNIV_RelationshipInstance), (o1:RIA_UNIV_ConceptInstance) WHERE r1.target_node_id = d.node_id AND r1.relationship = 'addresses_driver' AND o1.node_id = r1.source_node_id AND namespace(o1) = $engineNamespace AND o1.concept = 'quality_attribute' } RETURN d.node_id AS violation",
+      "attributes": [
+        {
+          "has_name": "Name"
+        },
+        {
+          "driver_priority": "Priority"
+        }
+      ],
+      "category": "Business drivers and utility tree",
+      "metamodel": [
+        "ARCHITECTURE_ANALYSIS"
+      ],
+      "active": true
+    },
+    {
+      "id": "aa-c02-leaf-without-scenario",
+      "name": "AA-C02: Utility tree leaf without a scenario",
+      "description": "Quality attributes without refinements (leaves of the utility tree) that have no scenario attached (has_scenario). Attach or create a scenario for the leaf.",
+      "severity": "Warning",
+      "query": "MATCH (q:RIA_UNIV_ConceptInstance) WHERE namespace(q) = $engineNamespace AND q.concept = 'quality_attribute' AND NOT EXISTS { MATCH (r2:RIA_UNIV_RelationshipInstance), (o2:RIA_UNIV_ConceptInstance) WHERE r2.source_node_id = q.node_id AND r2.relationship = 'refined_by' AND o2.node_id = r2.target_node_id AND namespace(o2) = $engineNamespace AND o2.concept = 'quality_attribute' } AND NOT EXISTS { MATCH (r3:RIA_UNIV_RelationshipInstance), (o3:RIA_UNIV_ConceptInstance) WHERE r3.source_node_id = q.node_id AND r3.relationship = 'has_scenario' AND o3.node_id = r3.target_node_id AND namespace(o3) = $engineNamespace AND o3.concept = 'scenario' } RETURN q.node_id AS violation",
+      "attributes": [
+        {
+          "has_name": "Name"
+        },
+        {
+          "qa_reference": "Catalogue reference"
+        }
+      ],
+      "category": "Business drivers and utility tree",
+      "metamodel": [
+        "ARCHITECTURE_ANALYSIS"
+      ],
+      "active": true
+    },
+    {
+      "id": "aa-c03-scenario-not-attached",
+      "name": "AA-C03: Scenario not attached to any quality attribute",
+      "description": "Top-level scenarios that no quality attribute lists (has_scenario). A scenario refinement takes the quality attributes of its parent, as in the utility tree roll-up, so only scenarios without a refinement parent are reported.",
+      "severity": "Warning",
+      "query": "MATCH (s:RIA_UNIV_ConceptInstance) WHERE namespace(s) = $engineNamespace AND s.concept = 'scenario' AND NOT EXISTS { MATCH (r4:RIA_UNIV_RelationshipInstance), (o4:RIA_UNIV_ConceptInstance) WHERE r4.target_node_id = s.node_id AND r4.relationship = 'has_scenario' AND o4.node_id = r4.source_node_id AND namespace(o4) = $engineNamespace AND o4.concept = 'quality_attribute' } AND NOT EXISTS { MATCH (r5:RIA_UNIV_RelationshipInstance), (o5:RIA_UNIV_ConceptInstance) WHERE r5.target_node_id = s.node_id AND r5.relationship = 'refined_by_scenario' AND o5.node_id = r5.source_node_id AND namespace(o5) = $engineNamespace AND o5.concept = 'scenario' } RETURN s.node_id AS violation",
+      "attributes": [
+        {
+          "has_name": "Name"
+        },
+        {
+          "scenario_importance": "Importance"
+        }
+      ],
+      "category": "Scenarios",
+      "metamodel": [
+        "ARCHITECTURE_ANALYSIS"
+      ],
+      "active": true
+    },
+    {
+      "id": "aa-c04-evaluable-without-response",
+      "name": "AA-C04: Scenario marked evaluable without response or response measure",
+      "description": "Scenarios marked evaluable whose response or response measure is empty. An evaluable scenario needs both to be judged; fill them in or clear the Evaluable flag.",
+      "severity": "Error",
+      "query": "MATCH (s:RIA_UNIV_ConceptInstance) WHERE namespace(s) = $engineNamespace AND s.concept = 'scenario' AND regexp_matches(coalesce(s.attributes, '{}'), '\"scenario_evaluable\"[[:space:]]*:[[:space:]]*(\"true\"|true)') AND (regexp_matches(regexp_extract(coalesce(s.attributes, '{}'), '\"scenario_response\"[[:space:]]*:[[:space:]]*\"(([^\"\\\\\\\\\\\\\\\\]|\\\\\\\\\\\\\\\\.)*)\"', 1), '^([[:space:]]|\\\\\\\\\\\\\\\\[tnrfb])*$') OR regexp_matches(regexp_extract(coalesce(s.attributes, '{}'), '\"scenario_response_measure\"[[:space:]]*:[[:space:]]*\"(([^\"\\\\\\\\\\\\\\\\]|\\\\\\\\\\\\\\\\.)*)\"', 1), '^([[:space:]]|\\\\\\\\\\\\\\\\[tnrfb])*$')) RETURN s.node_id AS violation",
+      "attributes": [
+        {
+          "has_name": "Name"
+        },
+        {
+          "scenario_response": "Response"
+        },
+        {
+          "scenario_response_measure": "Response measure"
+        }
+      ],
+      "category": "Scenarios",
+      "metamodel": [
+        "ARCHITECTURE_ANALYSIS"
+      ],
+      "active": true
+    },
+    {
+      "id": "aa-c05-high-high-not-analysed",
+      "name": "AA-C05: Scenario with importance High and difficulty High that has no linked approach, sensitivity point or risk",
+      "description": "Scenarios rated High importance and High difficulty that no architecture concept addresses (addresses_scenario), no sensitivity point is sensitive for (sensitive_for) and no risk threatens (threatens_scenario). Analyse them first.",
+      "severity": "Warning",
+      "query": "MATCH (s:RIA_UNIV_ConceptInstance) WHERE namespace(s) = $engineNamespace AND s.concept = 'scenario' AND regexp_matches(coalesce(s.attributes, '{}'), '\"scenario_importance\"[[:space:]]*:[[:space:]]*\"(High)\"') AND regexp_matches(coalesce(s.attributes, '{}'), '\"scenario_difficulty\"[[:space:]]*:[[:space:]]*\"(High)\"') AND NOT EXISTS { MATCH (r6:RIA_UNIV_RelationshipInstance), (o6:RIA_UNIV_ConceptInstance) WHERE r6.target_node_id = s.node_id AND r6.relationship = 'addresses_scenario' AND o6.node_id = r6.source_node_id AND namespace(o6) = $engineNamespace AND o6.concept = 'architectural_approach' } AND NOT EXISTS { MATCH (r7:RIA_UNIV_RelationshipInstance), (o7:RIA_UNIV_ConceptInstance) WHERE r7.target_node_id = s.node_id AND r7.relationship = 'sensitive_for' AND o7.node_id = r7.source_node_id AND namespace(o7) = $engineNamespace AND o7.concept = 'sensitivity_point' } AND NOT EXISTS { MATCH (r8:RIA_UNIV_RelationshipInstance), (o8:RIA_UNIV_ConceptInstance) WHERE r8.target_node_id = s.node_id AND r8.relationship = 'threatens_scenario' AND o8.node_id = r8.source_node_id AND namespace(o8) = $engineNamespace AND o8.concept = 'risk' } RETURN s.node_id AS violation",
+      "attributes": [
+        {
+          "has_name": "Name"
+        },
+        {
+          "scenario_importance": "Importance"
+        },
+        {
+          "scenario_difficulty": "Difficulty"
+        }
+      ],
+      "category": "Scenarios",
+      "metamodel": [
+        "ARCHITECTURE_ANALYSIS"
+      ],
+      "active": true
+    },
+    {
+      "id": "aa-c06-evaluable-without-verdict",
+      "name": "AA-C06: Evaluable scenario without a verdict",
+      "description": "Scenarios marked evaluable whose verdict is still Not evaluated (no evaluation, or no Satisfied, Satisfied with risks or Not satisfied verdict). Record the verdict on the Evaluation tab.",
+      "severity": "Warning",
+      "query": "MATCH (s:RIA_UNIV_ConceptInstance) WHERE namespace(s) = $engineNamespace AND s.concept = 'scenario' AND regexp_matches(coalesce(s.attributes, '{}'), '\"scenario_evaluable\"[[:space:]]*:[[:space:]]*(\"true\"|true)') AND NOT EXISTS { MATCH (r9:RIA_UNIV_RelationshipInstance), (o9:RIA_UNIV_ConceptInstance) WHERE r9.source_node_id = s.node_id AND r9.relationship = 'has_evaluation' AND o9.node_id = r9.target_node_id AND namespace(o9) = $engineNamespace AND o9.concept = 'scenario_evaluation' AND regexp_matches(coalesce(o9.attributes, '{}'), '\"evaluation_verdict\"[[:space:]]*:[[:space:]]*\"(Satisfied|Satisfied with risks|Not satisfied)\"') } RETURN s.node_id AS violation",
+      "attributes": [
+        {
+          "has_name": "Name"
+        },
+        {
+          "scenario_importance": "Importance"
+        }
+      ],
+      "category": "Evaluation",
+      "metamodel": [
+        "ARCHITECTURE_ANALYSIS"
+      ],
+      "active": true
+    },
+    {
+      "id": "aa-c07-point-without-location",
+      "name": "AA-C07: Sensitivity point without a model location",
+      "description": "Sensitivity points without a located_at link to an element of a connected model, for example after the element disappeared in a re-import. Reconnect them in the editor or link a model element.",
+      "severity": "Warning",
+      "query": "MATCH (p:RIA_UNIV_ConceptInstance) WHERE namespace(p) = $engineNamespace AND p.concept = 'sensitivity_point' AND NOT EXISTS { MATCH (r10:RIA_UNIV_CrossNSRelationshipInstance), (m10:RIA_UNIV_ConceptInstance) WHERE r10.source_node_id = p.node_id AND r10.relationship = 'located_at' AND m10.node_id = r10.target_node_id } RETURN p.node_id AS violation",
+      "attributes": [
+        {
+          "has_name": "Name"
+        },
+        {
+          "sp_property": "Sensitive property"
+        }
+      ],
+      "category": "Findings",
+      "metamodel": [
+        "ARCHITECTURE_ANALYSIS"
+      ],
+      "active": true
+    },
+    {
+      "id": "aa-c08-point-affects-nothing",
+      "name": "AA-C08: Sensitivity point that affects no quality attribute and no scenario",
+      "description": "Sensitivity points with neither an affects_attribute link to a quality attribute nor a sensitive_for link to a scenario.",
+      "severity": "Warning",
+      "query": "MATCH (p:RIA_UNIV_ConceptInstance) WHERE namespace(p) = $engineNamespace AND p.concept = 'sensitivity_point' AND NOT EXISTS { MATCH (r11:RIA_UNIV_RelationshipInstance), (o11:RIA_UNIV_ConceptInstance) WHERE r11.source_node_id = p.node_id AND r11.relationship = 'affects_attribute' AND o11.node_id = r11.target_node_id AND namespace(o11) = $engineNamespace AND o11.concept = 'quality_attribute' } AND NOT EXISTS { MATCH (r12:RIA_UNIV_RelationshipInstance), (o12:RIA_UNIV_ConceptInstance) WHERE r12.source_node_id = p.node_id AND r12.relationship = 'sensitive_for' AND o12.node_id = r12.target_node_id AND namespace(o12) = $engineNamespace AND o12.concept = 'scenario' } RETURN p.node_id AS violation",
+      "attributes": [
+        {
+          "has_name": "Name"
+        },
+        {
+          "sp_property": "Sensitive property"
+        }
+      ],
+      "category": "Findings",
+      "metamodel": [
+        "ARCHITECTURE_ANALYSIS"
+      ],
+      "active": true
+    },
+    {
+      "id": "aa-c09-tradeoff-incomplete",
+      "name": "AA-C09: Tradeoff that does not both improve and degrade at least one attribute",
+      "description": "Trade-offs without an improves link or without a degrades link to a quality attribute. A trade-off improves at least one attribute at the cost of another.",
+      "severity": "Error",
+      "query": "MATCH (t:RIA_UNIV_ConceptInstance) WHERE namespace(t) = $engineNamespace AND t.concept = 'tradeoff' AND (NOT EXISTS { MATCH (r13:RIA_UNIV_RelationshipInstance), (o13:RIA_UNIV_ConceptInstance) WHERE r13.source_node_id = t.node_id AND r13.relationship = 'improves' AND o13.node_id = r13.target_node_id AND namespace(o13) = $engineNamespace AND o13.concept = 'quality_attribute' } OR NOT EXISTS { MATCH (r14:RIA_UNIV_RelationshipInstance), (o14:RIA_UNIV_ConceptInstance) WHERE r14.source_node_id = t.node_id AND r14.relationship = 'degrades' AND o14.node_id = r14.target_node_id AND namespace(o14) = $engineNamespace AND o14.concept = 'quality_attribute' }) RETURN t.node_id AS violation",
+      "attributes": [
+        {
+          "has_name": "Name"
+        },
+        {
+          "tradeoff_status": "Status"
+        }
+      ],
+      "category": "Findings",
+      "metamodel": [
+        "ARCHITECTURE_ANALYSIS"
+      ],
+      "active": true
+    },
+    {
+      "id": "aa-c10-high-risk-without-mitigation",
+      "name": "AA-C10: Open risk with impact High and no mitigation text",
+      "description": "Open risks (kind Risk, status Open) with impact High whose mitigation text is empty. Describe the mitigation, or change the status once handled.",
+      "severity": "Warning",
+      "query": "MATCH (k:RIA_UNIV_ConceptInstance) WHERE namespace(k) = $engineNamespace AND k.concept = 'risk' AND NOT regexp_matches(coalesce(k.attributes, '{}'), '\"risk_kind\"[[:space:]]*:[[:space:]]*\"(Non-risk)\"') AND (regexp_matches(coalesce(k.attributes, '{}'), '\"risk_status\"[[:space:]]*:[[:space:]]*\"(Open)\"') OR NOT regexp_matches(coalesce(k.attributes, '{}'), '\"risk_status\"[[:space:]]*:[[:space:]]*\"[^\"]')) AND regexp_matches(coalesce(k.attributes, '{}'), '\"risk_impact\"[[:space:]]*:[[:space:]]*\"(High)\"') AND regexp_matches(regexp_extract(coalesce(k.attributes, '{}'), '\"risk_mitigation\"[[:space:]]*:[[:space:]]*\"(([^\"\\\\\\\\\\\\\\\\]|\\\\\\\\\\\\\\\\.)*)\"', 1), '^([[:space:]]|\\\\\\\\\\\\\\\\[tnrfb])*$') RETURN k.node_id AS violation",
+      "attributes": [
+        {
+          "has_name": "Name"
+        },
+        {
+          "risk_impact": "Impact"
+        },
+        {
+          "risk_likelihood": "Likelihood"
+        }
+      ],
+      "category": "Risks",
+      "metamodel": [
+        "ARCHITECTURE_ANALYSIS"
+      ],
+      "active": true
+    },
+    {
+      "id": "aa-c11-risk-without-theme",
+      "name": "AA-C11: Risk without a risk theme",
+      "description": "Risks (not non-risks) that are not grouped in a risk theme (grouped_in).",
+      "severity": "Warning",
+      "query": "MATCH (k:RIA_UNIV_ConceptInstance) WHERE namespace(k) = $engineNamespace AND k.concept = 'risk' AND NOT regexp_matches(coalesce(k.attributes, '{}'), '\"risk_kind\"[[:space:]]*:[[:space:]]*\"(Non-risk)\"') AND NOT EXISTS { MATCH (r15:RIA_UNIV_RelationshipInstance), (o15:RIA_UNIV_ConceptInstance) WHERE r15.source_node_id = k.node_id AND r15.relationship = 'grouped_in' AND o15.node_id = r15.target_node_id AND namespace(o15) = $engineNamespace AND o15.concept = 'risk_theme' } RETURN k.node_id AS violation",
+      "attributes": [
+        {
+          "has_name": "Name"
+        },
+        {
+          "risk_status": "Status"
+        }
+      ],
+      "category": "Risks",
+      "metamodel": [
+        "ARCHITECTURE_ANALYSIS"
+      ],
+      "active": true
+    },
+    {
+      "id": "aa-c12-theme-threatens-no-driver",
+      "name": "AA-C12: Risk theme that threatens no business driver",
+      "description": "Risk themes without a threatens_driver link to a business driver.",
+      "severity": "Warning",
+      "query": "MATCH (h:RIA_UNIV_ConceptInstance) WHERE namespace(h) = $engineNamespace AND h.concept = 'risk_theme' AND NOT EXISTS { MATCH (r16:RIA_UNIV_RelationshipInstance), (o16:RIA_UNIV_ConceptInstance) WHERE r16.source_node_id = h.node_id AND r16.relationship = 'threatens_driver' AND o16.node_id = r16.target_node_id AND namespace(o16) = $engineNamespace AND o16.concept = 'business_driver' } RETURN h.node_id AS violation",
+      "attributes": [
+        {
+          "has_name": "Name"
+        }
+      ],
+      "category": "Risks",
+      "metamodel": [
+        "ARCHITECTURE_ANALYSIS"
+      ],
+      "active": true
+    },
+    {
+      "id": "aa-c13-satisfied-but-threatened",
+      "name": "AA-C13: Scenario verdict Satisfied while an open risk threatens the scenario",
+      "description": "Scenarios judged Satisfied although an open risk threatens them (threatens_scenario). A consistency hint, not an error: reconsider the verdict (Satisfied with risks) or the risk status.",
+      "severity": "Hint",
+      "query": "MATCH (s:RIA_UNIV_ConceptInstance) WHERE namespace(s) = $engineNamespace AND s.concept = 'scenario' AND EXISTS { MATCH (r17:RIA_UNIV_RelationshipInstance), (o17:RIA_UNIV_ConceptInstance) WHERE r17.source_node_id = s.node_id AND r17.relationship = 'has_evaluation' AND o17.node_id = r17.target_node_id AND namespace(o17) = $engineNamespace AND o17.concept = 'scenario_evaluation' AND regexp_matches(coalesce(o17.attributes, '{}'), '\"evaluation_verdict\"[[:space:]]*:[[:space:]]*\"(Satisfied)\"') } AND EXISTS { MATCH (r18:RIA_UNIV_RelationshipInstance), (o18:RIA_UNIV_ConceptInstance) WHERE r18.target_node_id = s.node_id AND r18.relationship = 'threatens_scenario' AND o18.node_id = r18.source_node_id AND namespace(o18) = $engineNamespace AND o18.concept = 'risk' AND NOT regexp_matches(coalesce(o18.attributes, '{}'), '\"risk_kind\"[[:space:]]*:[[:space:]]*\"(Non-risk)\"') AND (regexp_matches(coalesce(o18.attributes, '{}'), '\"risk_status\"[[:space:]]*:[[:space:]]*\"(Open)\"') OR NOT regexp_matches(coalesce(o18.attributes, '{}'), '\"risk_status\"[[:space:]]*:[[:space:]]*\"[^\"]')) } RETURN s.node_id AS violation",
+      "attributes": [
+        {
+          "has_name": "Name"
+        },
+        {
+          "scenario_importance": "Importance"
+        }
+      ],
+      "category": "Evaluation",
+      "metamodel": [
+        "ARCHITECTURE_ANALYSIS"
+      ],
+      "active": true
+    },
+    {
+      "id": "aa-c14-review-open-or-suspect",
+      "name": "AA-C14: Review item that is suspect or still open",
+      "description": "Review items whose author status is open or in analysis (no status counts as open), or that are suspect: the item has a verdict and the reviewed element changed since the recorded content, or no content is recorded. The same rules as the review figures of the Evaluation tab.",
+      "severity": "Warning",
+      "query": "MATCH (v:RIA_UNIV_ConceptInstance) WHERE namespace(v) = $engineNamespace AND v.concept = 'review_item' AND v.node_id < 0 RETURN v.node_id AS violation",
+      "attributes": [
+        {
+          "has_name": "Name"
+        },
+        {
+          "reviewer_verdict": "Verdict"
+        },
+        {
+          "author_status": "Author status"
+        }
+      ],
+      "category": "Reviews",
+      "metamodel": [
+        "ARCHITECTURE_ANALYSIS"
+      ],
+      "active": true,
+      "evaluator": "arch-review-open-or-suspect"
+    },
+    {
+      "id": "aa-c15-approach-without-instance",
+      "name": "AA-C15: Architectural approach without an instance",
+      "description": "Architecture concepts (architectural approaches) that are not applied anywhere: they have no approach instance (has_instance).",
+      "severity": "Warning",
+      "query": "MATCH (a:RIA_UNIV_ConceptInstance) WHERE namespace(a) = $engineNamespace AND a.concept = 'architectural_approach' AND NOT EXISTS { MATCH (r19:RIA_UNIV_RelationshipInstance), (o19:RIA_UNIV_ConceptInstance) WHERE r19.source_node_id = a.node_id AND r19.relationship = 'has_instance' AND o19.node_id = r19.target_node_id AND namespace(o19) = $engineNamespace AND o19.concept = 'approach_instance' } RETURN a.node_id AS violation",
+      "attributes": [
+        {
+          "has_name": "Name"
+        },
+        {
+          "approach_kind": "Kind"
+        }
+      ],
+      "category": "Architecture concepts",
+      "metamodel": [
+        "ARCHITECTURE_ANALYSIS"
+      ],
+      "active": true
+    },
+    {
+      "id": "aa-c16-instance-without-model-element",
+      "name": "AA-C16: Approach instance without a model element",
+      "description": "Approach instances without a realized_at link to an element of a connected model, for example after the element disappeared in a re-import.",
+      "severity": "Warning",
+      "query": "MATCH (i:RIA_UNIV_ConceptInstance) WHERE namespace(i) = $engineNamespace AND i.concept = 'approach_instance' AND NOT EXISTS { MATCH (r20:RIA_UNIV_CrossNSRelationshipInstance), (m20:RIA_UNIV_ConceptInstance) WHERE r20.source_node_id = i.node_id AND r20.relationship = 'realized_at' AND m20.node_id = r20.target_node_id } RETURN i.node_id AS violation",
+      "attributes": [
+        {
+          "has_name": "Name"
+        }
+      ],
+      "category": "Architecture concepts",
+      "metamodel": [
+        "ARCHITECTURE_ANALYSIS"
+      ],
+      "active": true
+    },
+    {
+      "id": "aa-c17-high-without-severity",
+      "name": "AA-C17: Scenario with importance High and no violation severity",
+      "description": "Scenarios rated High importance without a violation severity; the severity orders violated scenarios on the Evaluation tab.",
+      "severity": "Warning",
+      "query": "MATCH (s:RIA_UNIV_ConceptInstance) WHERE namespace(s) = $engineNamespace AND s.concept = 'scenario' AND regexp_matches(coalesce(s.attributes, '{}'), '\"scenario_importance\"[[:space:]]*:[[:space:]]*\"(High)\"') AND NOT regexp_matches(coalesce(s.attributes, '{}'), '\"scenario_violation_severity\"[[:space:]]*:[[:space:]]*\"[^\"]') RETURN s.node_id AS violation",
+      "attributes": [
+        {
+          "has_name": "Name"
+        },
+        {
+          "scenario_importance": "Importance"
+        }
+      ],
+      "category": "Scenarios",
+      "metamodel": [
+        "ARCHITECTURE_ANALYSIS"
+      ],
+      "active": true
+    },
+    {
+      "id": "aa-c18-finding-lost-model-link",
+      "name": "AA-C18: Finding lost a model link in a re-import",
+      "description": "Scenarios, approach instances, sensitivity points and risks that lost one of their model elements in a re-import and kept the others. Accept the loss or reconnect the link in the detail pane of the element, or in \"Lost model links\".",
+      "severity": "Warning",
+      "query": "MATCH (x:RIA_UNIV_ConceptInstance) WHERE namespace(x) = $engineNamespace AND (x.concept = 'scenario' OR x.concept = 'approach_instance' OR x.concept = 'sensitivity_point' OR x.concept = 'risk') AND EXISTS { MATCH (r21:RIA_UNIV_RelationshipInstance), (o21:RIA_UNIV_ConceptInstance) WHERE r21.source_node_id = x.node_id AND r21.relationship = 'has_notes' AND o21.node_id = r21.target_node_id AND namespace(o21) = $engineNamespace AND o21.concept = 'safety_note' AND o21.attributes CONTAINS '[ria:lost-model-link] {' } RETURN x.node_id AS violation",
+      "attributes": [
+        {
+          "has_name": "Name"
+        }
+      ],
+      "category": "Findings",
+      "metamodel": [
+        "ARCHITECTURE_ANALYSIS"
+      ],
+      "active": true
     }
   ]
 }
