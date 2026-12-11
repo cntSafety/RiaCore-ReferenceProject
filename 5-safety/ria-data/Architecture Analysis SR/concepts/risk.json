@@ -1,0 +1,3 @@
+[
+{"attributes":{"has_name":"Late status can leave RGB capability unknown","risk_consequence":"Fusion would lack timely evidence that the RGB channel remains usable.","risk_description":"Queueing plus the status interval could exhaust the age budget.","risk_impact":"High","risk_kind":"Risk","risk_mitigation":"Replay delayed and missing status while frames continue. Check the age boundary and qualified Fusion output.","risk_status":"Open","stable_path":"b1d147af-004c-4f72-8dd1-897c94c50094","uuid":"b1d147af-004c-4f72-8dd1-897c94c50094"},"concept":"risk","metamodel":"ARCHITECTURE_ANALYSIS","namespace":"Architecture Analysis SR"}
+]

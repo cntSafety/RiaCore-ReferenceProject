@@ -1,0 +1,3 @@
+[
+{"attributes":{"driver_description":"Camera frames and capability reports must support a defensible decision about RGB usability. See SWREQ_SEN_001, SWREQ_SEN_004 and SWREQ_SEN_006.","driver_kind":"Stakeholder concern","driver_priority":"High","driver_stakeholder":"Fusion integration team","has_name":"Provide trustworthy RGB capability to Fusion","stable_path":"5d152636-20f7-473d-91d9-df6c2bbea2a2","uuid":"5d152636-20f7-473d-91d9-df6c2bbea2a2"},"concept":"business_driver","metamodel":"ARCHITECTURE_ANALYSIS","namespace":"Architecture Analysis SR"}
+]

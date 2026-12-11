@@ -1,0 +1,3 @@
+[
+{"attributes":{"driver_description":"Provide timely warnings and make degraded detection capability visible.","driver_kind":"Stakeholder concern","driver_priority":"High","driver_stakeholder":"Exploration team","has_name":"Warn explorers of approaching tigers","stable_path":"8b4271f7-17bd-432a-ba68-dbfb7d2886dc","uuid":"8b4271f7-17bd-432a-ba68-dbfb7d2886dc"},"concept":"business_driver","metamodel":"ARCHITECTURE_ANALYSIS","namespace":"SW_Architecture_Analysis"}
+]

@@ -1,0 +1,4 @@
+[
+{"attributes":{},"metamodel":"ARCHITECTURE_ANALYSIS","namespace":"Architecture Analysis SR","relationship":"has_evaluation","source_stable_id":"1273b49d-d773-41b7-a121-d608e1deb230","target_stable_id":"7f4cc7e0-9121-41aa-b91b-8945441ff4e6"},
+{"attributes":{},"metamodel":"ARCHITECTURE_ANALYSIS","namespace":"Architecture Analysis SR","relationship":"has_evaluation","source_stable_id":"ddfb6847-6721-4f11-86ee-29931987b3d3","target_stable_id":"5aab5a89-84ae-4ba0-9eac-13b7e08ce843"}
+]

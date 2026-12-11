@@ -1,4 +1,4 @@
 [
-{"attributes":{},"metamodel":"SOTIF_ANALYSIS","namespace":"SOTIF_Analysis","relationship":"has_review","source_stable_id":"37c73eb1-c8b0-47d3-b553-e93cadbad76d","target_stable_id":"2d6daf75-2c2f-4388-a072-53d802584210"},
-{"attributes":{},"metamodel":"SOTIF_ANALYSIS","namespace":"SOTIF_Analysis","relationship":"has_review","source_stable_id":"7dce1837-f385-4eef-9fd8-18e382aed2f2","target_stable_id":"0c893fa8-ff2b-4173-a702-fb1f116ab1f6"}
+{"attributes":{},"metamodel":"SOTIF_ANALYSIS","namespace":"SOTIF_Analysis","relationship":"has_review","source_stable_id":"436fea9a-30a2-44ef-9e7d-7704bc6d9802","target_stable_id":"ed0e4b40-1539-4911-8c94-c4d1a17d317c"},
+{"attributes":{},"metamodel":"SOTIF_ANALYSIS","namespace":"SOTIF_Analysis","relationship":"has_review","source_stable_id":"a7f61bc5-62b6-4cbd-8a7d-411b7eed27ca","target_stable_id":"76ff8089-f513-49f6-bc90-7bb6f1e60532"}
 ]

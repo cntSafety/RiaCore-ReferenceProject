@@ -1,0 +1,3 @@
+[
+{"attributes":{"has_name":"Camera status channel to Fusion","instance_description":"cameraStatusOut connects to Fusion.cameraStatusIn. rgbDataOut separately connects to Fusion.rgbIn.","instance_rationale":"Model placement of the status publication tactic.","stable_path":"d970b381-eb2a-425d-b912-90cdf4ced925","uuid":"d970b381-eb2a-425d-b912-90cdf4ced925"},"concept":"approach_instance","metamodel":"ARCHITECTURE_ANALYSIS","namespace":"Architecture Analysis SR"}
+]

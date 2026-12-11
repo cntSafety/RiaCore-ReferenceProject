@@ -1,0 +1,5 @@
+[
+{"attributes":{},"metamodel":"ARCHITECTURE_ANALYSIS","namespace":"SW_Architecture_Analysis","relationship":"addresses_driver","source_stable_id":"62271a1c-c060-4e90-b694-794cc9d45e8c","target_stable_id":"8b4271f7-17bd-432a-ba68-dbfb7d2886dc"},
+{"attributes":{},"metamodel":"ARCHITECTURE_ANALYSIS","namespace":"SW_Architecture_Analysis","relationship":"addresses_driver","source_stable_id":"67eb408f-ae24-48c8-bb1a-8ccb20ed0be6","target_stable_id":"8b4271f7-17bd-432a-ba68-dbfb7d2886dc"},
+{"attributes":{},"metamodel":"ARCHITECTURE_ANALYSIS","namespace":"SW_Architecture_Analysis","relationship":"addresses_driver","source_stable_id":"75552527-f7cc-4d87-98b7-af1806b4b6db","target_stable_id":"8b4271f7-17bd-432a-ba68-dbfb7d2886dc"}
+]

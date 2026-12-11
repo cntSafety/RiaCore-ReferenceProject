@@ -1,0 +1,3 @@
+[
+{"attributes":{"has_name":"Camera status publication interval","sp_description":"The interval and transport jitter determine age at Fusion. Publication work can compete with RGB capture.","sp_property":"Time between consecutive camera capability publications","stable_path":"c4e4719e-4584-4f36-ab95-1b8b8c3c53ee","uuid":"c4e4719e-4584-4f36-ab95-1b8b8c3c53ee"},"concept":"sensitivity_point","metamodel":"ARCHITECTURE_ANALYSIS","namespace":"Architecture Analysis SR"}
+]

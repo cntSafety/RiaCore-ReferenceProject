@@ -1,0 +1,4 @@
+[
+{"attributes":{"has_name":"RGB acquisition throughput","qa_description":"Ability to sustain the required camera frame rate under load.","qa_reference":"SWREQ_SEN_001","stable_path":"9b37726d-3718-4486-83f2-c82d42c50e9d","uuid":"9b37726d-3718-4486-83f2-c82d42c50e9d"},"concept":"quality_attribute","metamodel":"ARCHITECTURE_ANALYSIS","namespace":"Architecture Analysis SR"},
+{"attributes":{"has_name":"RGB status freshness","qa_description":"Age of the camera capability report at the Fusion input.","qa_reference":"SWREQ_SEN_006","stable_path":"dd43fb36-08d5-4916-a24b-8b2c8ec3d1c4","uuid":"dd43fb36-08d5-4916-a24b-8b2c8ec3d1c4"},"concept":"quality_attribute","metamodel":"ARCHITECTURE_ANALYSIS","namespace":"Architecture Analysis SR"}
+]

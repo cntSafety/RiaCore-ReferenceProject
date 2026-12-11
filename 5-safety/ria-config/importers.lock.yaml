@@ -9,7 +9,7 @@ importers:
       - sourceId: arxml_file::SW_Arch_Arxml_Tiger_Detection
         namespace: SW_Arch_Arxml_Tiger_Detection
         metamodelVersion: 1
-        schemaId: rsid1-e911f02a8f6936838ff18c4fc7006033b8d203519045419ea88382fa2a44b686
+        schemaId: rsid1-048a6a50c2dde726d572c74323677fd81daa07d9b39692ce9a902e343da46bf8
   - importer: io.riacore.importer.sphinx-needs@0.1.0
     digest: null
     folder: installation

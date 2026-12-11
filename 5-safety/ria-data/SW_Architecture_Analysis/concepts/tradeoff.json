@@ -1,0 +1,3 @@
+[
+{"attributes":{"has_name":"More fusion inputs versus timely response","stable_path":"358ae12d-db05-47b1-b456-f99ff9e6185b","tradeoff_decision":"Open: determine bounded waiting and degraded-mode policy through testing.","tradeoff_description":"Waiting for additional sensor inputs can improve coverage but delay a warning.","tradeoff_rationale":"The ARXML interfaces alone do not establish timing or failure handling.","tradeoff_status":"Open","uuid":"358ae12d-db05-47b1-b456-f99ff9e6185b"},"concept":"tradeoff","metamodel":"ARCHITECTURE_ANALYSIS","namespace":"SW_Architecture_Analysis"}
+]

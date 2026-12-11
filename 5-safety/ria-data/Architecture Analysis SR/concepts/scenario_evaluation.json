@@ -1,0 +1,4 @@
+[
+{"attributes":{"evaluation_rationale":"Architecture and requirement traced. A timestamped status-loss replay is needed to verify expiry handling.","evaluation_verdict":"Not evaluated","has_name":"Evaluation: RGB frames continue after status stalls","stable_path":"5aab5a89-84ae-4ba0-9eac-13b7e08ce843","uuid":"5aab5a89-84ae-4ba0-9eac-13b7e08ce843"},"concept":"scenario_evaluation","metamodel":"ARCHITECTURE_ANALYSIS","namespace":"Architecture Analysis SR"},
+{"attributes":{"evaluation_rationale":"Measure frame rate and status publication cost under representative load in each required state.","evaluation_verdict":"Not evaluated","has_name":"Evaluation: RGB capture under status publication load","stable_path":"7f4cc7e0-9121-41aa-b91b-8945441ff4e6","uuid":"7f4cc7e0-9121-41aa-b91b-8945441ff4e6"},"concept":"scenario_evaluation","metamodel":"ARCHITECTURE_ANALYSIS","namespace":"Architecture Analysis SR"}
+]

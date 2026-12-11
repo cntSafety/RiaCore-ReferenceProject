@@ -1,0 +1,3 @@
+[
+{"attributes":{"approach_description":"Send timestamped capability independently of the RGB frame stream.","approach_kind":"Tactic","approach_rationale":"Separate ports are present in the reference model. Report age can be qualified even as frames continue.","has_name":"Publish timestamped camera capability","stable_path":"1086fc01-6ba1-4516-b82c-2986446681b1","uuid":"1086fc01-6ba1-4516-b82c-2986446681b1"},"concept":"architectural_approach","metamodel":"ARCHITECTURE_ANALYSIS","namespace":"Architecture Analysis SR"}
+]

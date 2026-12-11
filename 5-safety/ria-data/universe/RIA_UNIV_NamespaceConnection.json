@@ -1,5 +1,7 @@
 [
+{"dst_name":"Architecture Analysis SR","src_name":"SW_Arch_Arxml_Tiger_Detection"},
 {"dst_name":"SOTIF_Analysis","src_name":"SW_Arch_Arxml_Tiger_Detection"},
+{"dst_name":"SW_Architecture_Analysis","src_name":"SW_Arch_Arxml_Tiger_Detection"},
 {"dst_name":"SW_Safety_Analysis","src_name":"SW_Arch_Arxml_Tiger_Detection"},
 {"dst_name":"SOTIF_Analysis","src_name":"SW_Req_Tiger_Detection"},
 {"dst_name":"SW_Safety_Analysis","src_name":"SW_Req_Tiger_Detection"},

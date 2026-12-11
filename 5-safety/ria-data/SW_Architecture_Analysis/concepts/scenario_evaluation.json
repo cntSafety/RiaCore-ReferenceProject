@@ -1,0 +1,4 @@
+[
+{"attributes":{"evaluation_rationale":"Illustrative target; measurements and stakeholder agreement are pending.","evaluation_verdict":"Not evaluated","has_name":"Evaluation: Sensor becomes unavailable","stable_path":"348ca7a4-cc8e-46e7-ac2b-183a85b26074","uuid":"348ca7a4-cc8e-46e7-ac2b-183a85b26074"},"concept":"scenario_evaluation","metamodel":"ARCHITECTURE_ANALYSIS","namespace":"SW_Architecture_Analysis"},
+{"attributes":{"evaluation_rationale":"Illustrative target; measurements and stakeholder agreement are pending.","evaluation_verdict":"Not evaluated","has_name":"Evaluation: Warning after detection","stable_path":"f3d6e249-deed-4a57-9332-3d93802ea088","uuid":"f3d6e249-deed-4a57-9332-3d93802ea088"},"concept":"scenario_evaluation","metamodel":"ARCHITECTURE_ANALYSIS","namespace":"SW_Architecture_Analysis"}
+]
