@@ -62,16 +62,21 @@ These two folders need a RiaCore build with the RiaD importer
 
 ### In the ready-made workspace
 
-`5-safety` already contains both, as two imported namespaces:
+`5-safety` already contains both, as two imported namespaces, and the
+reflexion analysis that checks one against the other:
 
-| namespace | contents | importer configuration in `5-safety/ria-config/importer-config/` |
+| namespace | contents | source |
 |---|---|---|
-| `SW_Impl_C_Tiger_Detection` | code graph of `6-sw-impl-c` (from `6-sw-impl-c/cgraph-out`) | `cgraph/cgraph-SW_Impl_C_Tiger_Detection-import-config.yaml` |
-| `SW_Arch_RiaD_Tiger_Detection` | RiaD model `TigerDetectionStrict`, checked against `SW_Impl_C_Tiger_Detection` | `riad/riad-SW_Arch_RiaD_Tiger_Detection-import-config.yaml` |
+| `SW_Impl_C_Tiger_Detection` | code graph of `6-sw-impl-c` (from `6-sw-impl-c/cgraph-out`) | importer configuration `cgraph/cgraph-SW_Impl_C_Tiger_Detection-import-config.yaml` |
+| `SW_Arch_RiaD_Tiger_Detection` | RiaD model `TigerDetectionStrict` | importer configuration `riad/riad-SW_Arch_RiaD_Tiger_Detection-import-config.yaml` |
+| `SW_Reflexion_Tiger_Detection` | Reflexion Analysis, connected to the two namespaces above, with the result of its last run | **Add Analysis** → Reflexion Analysis |
 
-All paths in these configurations are relative to `5-safety`. Two more
-configurations are provided but not imported, to keep the workspace
-reproducible:
+The importer configurations are in `5-safety/ria-config/importer-config/`. All
+paths in them are relative to `5-safety`. The RiaD import contains only the
+model; which code it is checked against is decided by the analysis: it uses the
+one connected RiaD namespace as the model and every other connected imported
+namespace as code. Two more configurations are provided but not imported, to
+keep the workspace reproducible:
 
 - `codegraph/codegraph-SW_Impl_C_Tiger_Detection_Codegraph-import-config.yaml`:
   the same code indexed by the external tool Codegraph
@@ -79,46 +84,66 @@ reproducible:
 - `riad/riad-SW_Arch_RiaD_Tiger_Detection_Permissive-import-config.yaml`: the
   permissive model `TigerDetectionPermissive`.
 
-The strict model with the RiaD profile `migration` needs no own file: add
-`migration` to `profiles` of the strict configuration.
+To check one of them, import it and add a second Reflexion Analysis connected
+to it and to the other side (an analysis takes exactly one RiaD namespace).
+The comments in the configurations list the commands. The strict model with
+the RiaD profile `migration` needs no own file: add `migration` to `profiles`
+of the strict configuration.
 
 ### Importing them yourself
 
-In RiaCore, use **Add Import**. First choose **C Code Graph (CGraph)** with
-CGraph Output Directory `../6-sw-impl-c/cgraph-out` and Repository Root `..`.
-Then choose **RiaD architecture model** with Project Folder `..`, Search Path
-`7-sw-arch-riad/**/*.riad`, User Model `TigerDetectionStrict` and, under
-Implementation Namespaces, the name of the code graph namespace. Or run the configurations above with the RiaCore CLI,
-from `5-safety`:
+In RiaCore:
+
+1. **Add Import** → **C Code Graph (CGraph)** with CGraph Output Directory
+   `../6-sw-impl-c/cgraph-out` and Repository Root `..`.
+2. **Add Import** → **RiaD architecture model** with Project Folder `..`,
+   Search Path `7-sw-arch-riad/**/*.riad` and User Model `TigerDetectionStrict`.
+3. **Add Analysis** → **Reflexion Analysis**, for example named
+   `SW_Reflexion_Tiger_Detection`.
+4. Connect both imported namespaces to the analysis on the canvas (drag from
+   each import tile to the analysis tile). The analysis tile then shows the
+   RiaD model and one code namespace as its inputs.
+5. Click **Run** on the analysis tile. The result is stored in the analysis.
+6. Click **Open** to see it.
+
+Or do the same with the RiaCore CLI, from `5-safety`:
 
 ```
 riacore import run --working-dir . --config ria-config/importer-config/cgraph/cgraph-SW_Impl_C_Tiger_Detection-import-config.yaml
 riacore import run --working-dir . --config ria-config/importer-config/riad/riad-SW_Arch_RiaD_Tiger_Detection-import-config.yaml
+riacore namespaces create-authored --working-dir . --namespace SW_Reflexion_Tiger_Detection --profile-id reflexion-analysis-core
+riacore connections connect --working-dir . --imported SW_Arch_RiaD_Tiger_Detection --analysis SW_Reflexion_Tiger_Detection
+riacore connections connect --working-dir . --imported SW_Impl_C_Tiger_Detection --analysis SW_Reflexion_Tiger_Detection
+riacore reflexion run --working-dir . --analysis SW_Reflexion_Tiger_Detection --format text --fail-on never
 ```
 
 Import the code graph first. Re-import the RiaD model after changing a `.riad`
 file or a `@riad` marker in the C code, and the code graph after changing the
-code.
+code. A re-import marks the stored result of the analysis as outdated (the
+tile shows **Outdated**) until you run it again.
 
-### Opening the reflexion view
+### Opening the result
 
-Open the workspace, select any node of `SW_Arch_RiaD_Tiger_Detection` in the
-tree, for example `TigerDetectionSW`, and choose the **Model** tab. The view
-draws the components nested in their domains and colours each dependency by
-its status. Selecting a dependency lists the RiaD statements that decide it and
-the code that implements it. The findings are listed beside the diagram.
+Click **Open** on the tile of `SW_Reflexion_Tiger_Detection`. The view draws
+the components nested in their domains and colours each dependency by its
+status. Selecting a dependency lists the RiaD statements that decide it and
+the code that implements it. The findings are listed beside the diagram. The
+RiaD namespace itself opens in the normal model browser, like any import.
 
 ### Running the check from the command line
 
 ```
-riacore reflexion evaluate --working-dir . --namespace SW_Arch_RiaD_Tiger_Detection --format text
+riacore reflexion run --working-dir . --analysis SW_Reflexion_Tiger_Detection --format text
 ```
 
-The command exits with code 2 when there are findings of severity Error (this
-example has three: one divergent, one violated and one missing required
-dependency), so it can gate a CI job. `--fail-on warning` also fails on
-warnings, `--fail-on never` only reports. `--impl <namespace>` checks against
-another code graph namespace. `riacore reflexion evidence` and
+`run` evaluates the analysis, stores the result and prints it. It exits with
+code 2 when there are findings of severity Error (this example has three: one
+divergent, one violated and one missing required dependency), so it can gate a
+CI job. `--fail-on warning` also fails on warnings, `--fail-on never` only
+reports. `riacore reflexion evaluate` does the same without storing,
+`riacore reflexion report` prints the stored result (`--require-current` exits
+2 when it is outdated) and `riacore reflexion status` shows the inputs and
+whether the result is current. `riacore reflexion evidence` and
 `riacore reflexion mapping` list the code behind a dependency and the files
 mapped to a component. The expected result of every variant is
 `7-sw-arch-riad/expected-reflexion.json`.
@@ -136,4 +161,4 @@ From `6-sw-impl-c`:
 offline. It contains time stamps, so regenerating it changes the file even when
 the code is unchanged; regenerate it only after changing the code. After
 regenerating `cgraph-out`, re-import `SW_Impl_C_Tiger_Detection` into
-`5-safety` with the command above.
+`5-safety` with the command above and run the analysis again.

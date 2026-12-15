@@ -173,3 +173,10 @@ are committed in `../5-safety/ria-config/importer-config/`:
   - CGraph importer: `scan_result_dir: ../6-sw-impl-c/cgraph-out`
   - Codegraph importer: `codegraph_dir: ../6-sw-impl-c/codegraph`
 - The artifact ids then begin with `6-sw-impl-c/`, as the RiaD models expect.
+
+The code namespace is checked against the RiaD model by a Reflexion Analysis:
+import the RiaD model (`../7-sw-arch-riad`), add a Reflexion Analysis, connect
+the RiaD namespace and this code namespace to it, then **Run** it and **Open**
+it from its tile. In `5-safety` that analysis is `SW_Reflexion_Tiger_Detection`.
+After re-importing the code graph its stored result is marked outdated until
+it is run again.

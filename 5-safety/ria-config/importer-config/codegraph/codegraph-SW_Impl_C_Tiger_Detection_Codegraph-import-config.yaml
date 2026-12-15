@@ -2,12 +2,16 @@
 #
 # The same C code (../6-sw-impl-c) indexed by the external tool
 # @colbymchenry/codegraph 1.6.7 instead of the deterministic CGraph scan
-# directory. The database is not committed (it holds time stamps and changes on
-# every run); regenerate it first, from the ref-project root:
-#   node 6-sw-impl-c/tools/codegraph-index.mjs      (needs npm network access)
-# then import it into a scratch copy of this workspace:
-#   ria import run --working-dir . --config ria-config/importer-config/codegraph/codegraph-SW_Impl_C_Tiger_Detection_Codegraph-import-config.yaml
-#   ria reflexion evaluate --working-dir . --namespace SW_Arch_RiaD_Tiger_Detection --impl SW_Impl_C_Tiger_Detection_Codegraph
+# directory. The database ../6-sw-impl-c/codegraph/codegraph.db is committed
+# (it holds time stamps, so regenerate it only after changing the code, from the
+# ref-project root: node 6-sw-impl-c/tools/codegraph-index.mjs, which needs npm
+# network access). Import it into a scratch copy of this workspace and check
+# the strict model against it in a reflexion analysis of its own:
+#   riacore import run --working-dir . --config ria-config/importer-config/codegraph/codegraph-SW_Impl_C_Tiger_Detection_Codegraph-import-config.yaml
+#   riacore namespaces create-authored --working-dir . --namespace SW_Reflexion_Codegraph --profile-id reflexion-analysis-core
+#   riacore connections connect --working-dir . --imported SW_Arch_RiaD_Tiger_Detection --analysis SW_Reflexion_Codegraph
+#   riacore connections connect --working-dir . --imported SW_Impl_C_Tiger_Detection_Codegraph --analysis SW_Reflexion_Codegraph
+#   riacore reflexion run --working-dir . --analysis SW_Reflexion_Codegraph --format text
 # Expected: ../7-sw-arch-riad/expected-reflexion.json, run "codegraph-strict".
 #
 # Every path is relative to the WORKSPACE ROOT (5-safety/), never to this file.

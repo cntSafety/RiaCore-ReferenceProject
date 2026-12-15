@@ -56,13 +56,33 @@ facts (`--facts facts.json`). In RiaCore these come from the CGraph or
 Codegraph importer run over `../6-sw-impl-c` (see
 `../6-sw-impl-c/README.md`).
 
-In RiaCore, the workspace `../5-safety` holds the strict model as namespace
-`SW_Arch_RiaD_Tiger_Detection`, checked against the CGraph namespace
-`SW_Impl_C_Tiger_Detection`. Its importer configuration is
+In RiaCore, the workflow is:
+
+1. Import the RiaD model (**Add Import** → RiaD architecture model). The
+   imported namespace holds only the model and opens in the model browser like
+   any import.
+2. Import the code graph of `../6-sw-impl-c` (see `../6-sw-impl-c/README.md`).
+3. Add a Reflexion Analysis (**Add Analysis** → Reflexion Analysis).
+4. Connect the RiaD namespace and the code namespace to it. The analysis uses
+   the one connected RiaD namespace as the model and every other connected
+   imported namespace as code.
+5. **Run** it on its tile; the result is stored in the analysis.
+6. **Open** it to see the dependencies by status and the findings.
+
+The workspace `../5-safety` holds the strict model as namespace
+`SW_Arch_RiaD_Tiger_Detection` and the analysis `SW_Reflexion_Tiger_Detection`,
+connected to it and to the CGraph namespace `SW_Impl_C_Tiger_Detection`, with
+its last result. The model's importer configuration is
 `../5-safety/ria-config/importer-config/riad/riad-SW_Arch_RiaD_Tiger_Detection-import-config.yaml`
-(`project_dir: ..`, search path `7-sw-arch-riad/**/*.riad`). The permissive
-model has its own configuration next to it, which is not imported by default.
-For the `migration` variant, add `migration` to `profiles`.
+(`project_dir: ..`, search path `7-sw-arch-riad/**/*.riad`); it names no code
+namespace. The permissive model has its own configuration next to it, which is
+not imported by default; check it with a second analysis connected to it and to
+the code namespace. For the `migration` variant, add `migration` to
+`profiles`. From the command line, in `../5-safety`:
+
+```
+riacore reflexion run --working-dir . --analysis SW_Reflexion_Tiger_Detection --format text
+```
 
 ## Expected result (summary)
 

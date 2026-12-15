@@ -27,7 +27,7 @@ importers:
       - sourceId: riad_model::SW_Arch_RiaD_Tiger_Detection
         namespace: SW_Arch_RiaD_Tiger_Detection
         metamodelVersion: 1
-        schemaId: rsid1-2fb1664bb278944c64147d74c82515685b14c3e5947eddde7e676dae9a12d597
+        schemaId: rsid1-c6f40bc7986cb9a294e34352af8757e02cc899d9b4af46b0d331b0b7db00ab6e
   - importer: io.riacore.importer.sphinx-needs@0.1.0
     digest: null
     folder: installation

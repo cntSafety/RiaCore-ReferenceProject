@@ -3,6 +3,7 @@
 {"dst_name":"SW_ARXML","src_name":"SW_Arch_Arxml_Tiger_Detection"},
 {"dst_name":"RiaD_sw_arch_riad_tiger_detection","src_name":"SW_Arch_RiaD_Tiger_Detection"},
 {"dst_name":"CGraphV2","src_name":"SW_Impl_C_Tiger_Detection"},
+{"dst_name":"REFLEXION_ANALYSIS","src_name":"SW_Reflexion_Tiger_Detection"},
 {"dst_name":"SN_sw_req_tiger_detection","src_name":"SW_Req_Tiger_Detection"},
 {"dst_name":"SAFETY_ANALYSIS","src_name":"SW_Safety_Analysis"},
 {"dst_name":"SYSTEM_SAFETY_ANALYSIS","src_name":"Sys_Design_Analysis"},

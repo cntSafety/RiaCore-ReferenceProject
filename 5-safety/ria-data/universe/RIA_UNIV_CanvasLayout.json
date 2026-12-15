@@ -1,5 +1,6 @@
 [
 {"element_key":"SOTIF_Analysis","element_kind":"analysis","layout_id":"analysis\u0000SOTIF_Analysis","x":546.6894075403949,"y":552.7307001795332},
+{"element_key":"SW_Reflexion_Tiger_Detection","element_kind":"analysis","layout_id":"analysis\u0000SW_Reflexion_Tiger_Detection","x":-480,"y":620},
 {"element_key":"SW_Safety_Analysis","element_kind":"analysis","layout_id":"analysis\u0000SW_Safety_Analysis","x":469.3895870736086,"y":882.3411131059246},
 {"element_key":"Sys_Design_Analysis","element_kind":"analysis","layout_id":"analysis\u0000Sys_Design_Analysis","x":687.4147217235188,"y":17.946140035906637},
 {"element_key":"Sys_Monitoring_Analysis","element_kind":"analysis","layout_id":"analysis\u0000Sys_Monitoring_Analysis","x":616.0610412926391,"y":269.8922800718133},

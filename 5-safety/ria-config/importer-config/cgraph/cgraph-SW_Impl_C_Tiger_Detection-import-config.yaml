@@ -9,8 +9,11 @@
 # what the RiaD model in ../7-sw-arch-riad maps. project_dir is advisory for
 # this importer (it resolves nothing against it).
 #
-# Imported by default into this workspace. The RiaD model namespace
-# SW_Arch_RiaD_Tiger_Detection names this namespace as its implementation.
+# Imported by default into this workspace. It is connected, together with the
+# RiaD model namespace SW_Arch_RiaD_Tiger_Detection, to the reflexion analysis
+# SW_Reflexion_Tiger_Detection, which uses it as the implementation (code).
+# Re-import it after regenerating cgraph-out, from this workspace (5-safety/):
+#   riacore import run --working-dir . --config ria-config/importer-config/cgraph/cgraph-SW_Impl_C_Tiger_Detection-import-config.yaml
 namespace: SW_Impl_C_Tiger_Detection
 source_name: "Tiger Detection C code (CGraph)"
 sourceType: cgraph_graph

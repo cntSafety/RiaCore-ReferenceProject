@@ -3,10 +3,16 @@
 # The permissive user model of the Tiger detection software
 # (../7-sw-arch-riad/TigerDetectionPermissive.riad: IMPORT LIBRARY
 # RiaD[permissive], only the DEFINE EXISTS and ASSERT NOT rules). Import it into
-# a scratch copy of this workspace to compare it with the strict model:
-#   ria import run --working-dir . --config ria-config/importer-config/riad/riad-SW_Arch_RiaD_Tiger_Detection_Permissive-import-config.yaml
-#   ria reflexion evaluate --working-dir . --namespace SW_Arch_RiaD_Tiger_Detection_Permissive
+# a scratch copy of this workspace and check it in a reflexion analysis of its
+# own, connected to it and to the C code graph namespace:
+#   riacore import run --working-dir . --config ria-config/importer-config/riad/riad-SW_Arch_RiaD_Tiger_Detection_Permissive-import-config.yaml
+#   riacore namespaces create-authored --working-dir . --namespace SW_Reflexion_Permissive --profile-id reflexion-analysis-core
+#   riacore connections connect --working-dir . --imported SW_Arch_RiaD_Tiger_Detection_Permissive --analysis SW_Reflexion_Permissive
+#   riacore connections connect --working-dir . --imported SW_Impl_C_Tiger_Detection --analysis SW_Reflexion_Permissive
+#   riacore reflexion run --working-dir . --analysis SW_Reflexion_Permissive --format text
 # Expected: ../7-sw-arch-riad/expected-reflexion.json, run "cgraph-permissive".
+# (An analysis takes exactly one RiaD namespace: do not connect this one to
+# SW_Reflexion_Tiger_Detection, which already checks the strict model.)
 #
 # The strict model with the RiaD profile "migration" needs no own file: set
 # `profiles: [migration]` in the strict configuration (run "cgraph-migration").
@@ -22,6 +28,4 @@ files:
     - "7-sw-arch-riad/**/*.riad"
   exclude: []
 profiles: []
-implementation_namespaces:
-  - SW_Impl_C_Tiger_Detection
 fail_on: error
