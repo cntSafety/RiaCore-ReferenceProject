@@ -1,0 +1,3 @@
+[
+{"attributes":{"first_line":44,"site_count":1},"metamodel":"CGraphV2","namespace":"SW_Impl_C_Tiger_Detection","relationship":"takes_address_of","source_stable_id":"6-sw-impl-c/src/app/operator_if.c::OperatorIf_Init","target_stable_id":"6-sw-impl-c/src/app/operator_if.c::OperatorIf_OnButton"}
+]

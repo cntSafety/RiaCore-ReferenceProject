@@ -1,0 +1,30 @@
+# C code graph of the Tiger detection software (../6-sw-impl-c).
+#
+# Every path is relative to the WORKSPACE ROOT (this workspace is 5-safety/
+# inside the ref-project repository), never to this file's own location.
+#
+# scan_result_dir is the deterministic CGraph scan directory produced by
+# ../6-sw-impl-c/tools/cgraph-lite.mjs (committed; no time stamps). Its stable
+# paths are relative to the ref-project root (6-sw-impl-c/src/...), which is
+# what the RiaD model in ../7-sw-arch-riad maps. project_dir is advisory for
+# this importer (it resolves nothing against it).
+#
+# Imported by default into this workspace. The RiaD model namespace
+# SW_Arch_RiaD_Tiger_Detection names this namespace as its implementation.
+namespace: SW_Impl_C_Tiger_Detection
+source_name: "Tiger Detection C code (CGraph)"
+sourceType: cgraph_graph
+scan_result_dir: "../6-sw-impl-c/cgraph-out"
+project_dir: ".."
+elements:
+  structure: true
+  symbols: true
+  call_graph: true
+  data_access: true
+  types: true
+  parameters: true
+  members: true
+  registration: true
+  asm_sites: true
+  indirect_calls: true
+  value_analysis: true

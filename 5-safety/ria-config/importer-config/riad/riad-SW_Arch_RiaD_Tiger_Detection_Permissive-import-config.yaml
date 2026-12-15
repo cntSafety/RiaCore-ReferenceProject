@@ -1,0 +1,27 @@
+# ALTERNATIVE VARIANT - not imported into the committed workspace.
+#
+# The permissive user model of the Tiger detection software
+# (../7-sw-arch-riad/TigerDetectionPermissive.riad: IMPORT LIBRARY
+# RiaD[permissive], only the DEFINE EXISTS and ASSERT NOT rules). Import it into
+# a scratch copy of this workspace to compare it with the strict model:
+#   ria import run --working-dir . --config ria-config/importer-config/riad/riad-SW_Arch_RiaD_Tiger_Detection_Permissive-import-config.yaml
+#   ria reflexion evaluate --working-dir . --namespace SW_Arch_RiaD_Tiger_Detection_Permissive
+# Expected: ../7-sw-arch-riad/expected-reflexion.json, run "cgraph-permissive".
+#
+# The strict model with the RiaD profile "migration" needs no own file: set
+# `profiles: [migration]` in the strict configuration (run "cgraph-migration").
+#
+# Every path is relative to the WORKSPACE ROOT (5-safety/), never to this file.
+namespace: SW_Arch_RiaD_Tiger_Detection_Permissive
+source_name: "Tiger Detection SW architecture (RiaD, permissive)"
+sourceType: riad_model
+project_dir: ".."
+model: "TigerDetectionPermissive"
+files:
+  include:
+    - "7-sw-arch-riad/**/*.riad"
+  exclude: []
+profiles: []
+implementation_namespaces:
+  - SW_Impl_C_Tiger_Detection
+fail_on: error

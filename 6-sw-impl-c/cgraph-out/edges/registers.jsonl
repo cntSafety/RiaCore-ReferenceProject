@@ -1,0 +1,4 @@
+{"source":"6-sw-impl-c/src/app/main.c::tds_taskTable","target":"6-sw-impl-c/src/app/operator_if.c::OperatorIf_MainFunction","attributes":{"site_count":1,"first_line":34}}
+{"source":"6-sw-impl-c/src/app/main.c::tds_taskTable","target":"6-sw-impl-c/src/app/tiger_app.c::TigerApp_MainFunction","attributes":{"site_count":1,"first_line":32}}
+{"source":"6-sw-impl-c/src/app/main.c::tds_taskTable","target":"6-sw-impl-c/src/app/warning_mgr.c::WarningMgr_MainFunction","attributes":{"site_count":1,"first_line":33}}
+{"source":"6-sw-impl-c/src/app/main.c::tds_taskTable","target":"6-sw-impl-c/src/services/fusion.c::Fusion_MainFunction","attributes":{"site_count":1,"first_line":31}}

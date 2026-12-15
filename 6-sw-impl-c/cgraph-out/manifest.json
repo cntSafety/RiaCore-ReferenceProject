@@ -1,0 +1,96 @@
+{
+  "schema": "CGraph",
+  "schema_version": "2.6.0",
+  "generator_version": "cgraph-lite 1.0.0",
+  "build_id": "ref-project 6-sw-impl-c (tutorial extractor, not the clang-based CGraph generator)",
+  "counts": {
+    "nodes": {
+      "c_component": 9,
+      "c_external_symbol": 0,
+      "c_file": 20,
+      "c_function": 39,
+      "c_variable": 24
+    },
+    "edges": {
+      "calls": 39,
+      "calls_external": 0,
+      "contains_component": 8,
+      "declares": 39,
+      "declares_external": 0,
+      "defines": 63,
+      "includes": 34,
+      "owns_file": 20,
+      "read_writes": 16,
+      "reads": 18,
+      "references": 0,
+      "registers": 4,
+      "takes_address_of": 1,
+      "writes": 32
+    }
+  },
+  "diagnostics": {
+    "indirect_call_not_resolved": 2,
+    "system_include_not_modelled": 22
+  },
+  "translation_units": [
+    {
+      "path": "6-sw-impl-c/src/app/main.c",
+      "status": "ok",
+      "diagnostic_count": 0
+    },
+    {
+      "path": "6-sw-impl-c/src/app/operator_if.c",
+      "status": "ok",
+      "diagnostic_count": 0
+    },
+    {
+      "path": "6-sw-impl-c/src/app/tiger_app.c",
+      "status": "ok",
+      "diagnostic_count": 0
+    },
+    {
+      "path": "6-sw-impl-c/src/app/warning_mgr.c",
+      "status": "ok",
+      "diagnostic_count": 0
+    },
+    {
+      "path": "6-sw-impl-c/src/debug/trace_dump.c",
+      "status": "ok",
+      "diagnostic_count": 0
+    },
+    {
+      "path": "6-sw-impl-c/src/logging/event_log.c",
+      "status": "ok",
+      "diagnostic_count": 0
+    },
+    {
+      "path": "6-sw-impl-c/src/platform/drivers/io_hw.c",
+      "status": "ok",
+      "diagnostic_count": 0
+    },
+    {
+      "path": "6-sw-impl-c/src/platform/drivers/watchdog.c",
+      "status": "ok",
+      "diagnostic_count": 0
+    },
+    {
+      "path": "6-sw-impl-c/src/platform/os/os.c",
+      "status": "ok",
+      "diagnostic_count": 0
+    },
+    {
+      "path": "6-sw-impl-c/src/services/fusion.c",
+      "status": "ok",
+      "diagnostic_count": 0
+    },
+    {
+      "path": "6-sw-impl-c/src/services/sensor_acq.c",
+      "status": "ok",
+      "diagnostic_count": 0
+    }
+  ],
+  "totals": {
+    "tu_count": 11,
+    "file_count": 20
+  }
+}

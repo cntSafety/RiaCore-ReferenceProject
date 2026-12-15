@@ -1,0 +1,3 @@
+[
+{"attributes":{"class_name":"riad_it_signal","column":1,"library":"TigerDetectionLibrary","line":21,"name":"Signal","source_file":"7-sw-arch-riad/TigerDetectionLibrary.riad","stable_path":"riad::type::item::Signal"},"concept":"riad_item_type","metamodel":"RiaD_sw_arch_riad_tiger_detection","namespace":"SW_Arch_RiaD_Tiger_Detection"}
+]

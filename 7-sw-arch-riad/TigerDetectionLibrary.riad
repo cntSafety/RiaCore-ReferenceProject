@@ -1,0 +1,32 @@
+# TigerDetectionLibrary: the project library of the Tiger detection software.
+#
+# Teaching notes
+# - Types (element, item and relation types) may only be defined in a
+#   LIBRARY. A project that needs a type the standard library RiaD does not
+#   ship writes its own library, like this one.
+# - Everything the architecture itself needs (System, Domain, Component,
+#   contains, depends_on) comes from the standard library RiaD. This library
+#   only adds what the standard library lacks: an item type for the signals
+#   that flow between components, and a relation that carries them.
+# - A library may import another library, so that its statements can name
+#   the imported types (here: Component).
+
+LIBRARY TigerDetectionLibrary;
+
+IMPORT LIBRARY RiaD;
+
+# A signal exchanged between software components, e.g. a camera frame or a
+# detection result. Corresponds to the sender-receiver interfaces of the
+# ARXML software architecture (4-sw-arch-arxml).
+DEFINE Item Signal;
+
+# A declared relation: it has no OBSERVED AS clause, so it is never compared
+# with the code. A user model states its facts; the model checks verify them
+# (M06: every fact is permitted by a library DEFINE; M11: the carried items
+# are of a permitted item type).
+DEFINE Relation sends;
+
+# Library permission: any component may send signals to any component.
+# The part after the colon names the item type that a `sends` relationship
+# may carry.
+DEFINE (Component)-[sends : Signal]->(Component);

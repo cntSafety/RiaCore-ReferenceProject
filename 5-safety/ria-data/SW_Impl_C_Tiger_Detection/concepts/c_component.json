@@ -1,0 +1,11 @@
+[
+{"attributes":{"in_corpus":true,"name":"6-sw-impl-c","path":"6-sw-impl-c","stable_path":"component::6-sw-impl-c"},"concept":"c_component","metamodel":"CGraphV2","namespace":"SW_Impl_C_Tiger_Detection"},
+{"attributes":{"in_corpus":true,"name":"app","path":"6-sw-impl-c/src/app","stable_path":"component::6-sw-impl-c/src/app"},"concept":"c_component","metamodel":"CGraphV2","namespace":"SW_Impl_C_Tiger_Detection"},
+{"attributes":{"in_corpus":true,"name":"debug","path":"6-sw-impl-c/src/debug","stable_path":"component::6-sw-impl-c/src/debug"},"concept":"c_component","metamodel":"CGraphV2","namespace":"SW_Impl_C_Tiger_Detection"},
+{"attributes":{"in_corpus":true,"name":"drivers","path":"6-sw-impl-c/src/platform/drivers","stable_path":"component::6-sw-impl-c/src/platform/drivers"},"concept":"c_component","metamodel":"CGraphV2","namespace":"SW_Impl_C_Tiger_Detection"},
+{"attributes":{"in_corpus":true,"name":"logging","path":"6-sw-impl-c/src/logging","stable_path":"component::6-sw-impl-c/src/logging"},"concept":"c_component","metamodel":"CGraphV2","namespace":"SW_Impl_C_Tiger_Detection"},
+{"attributes":{"in_corpus":true,"name":"os","path":"6-sw-impl-c/src/platform/os","stable_path":"component::6-sw-impl-c/src/platform/os"},"concept":"c_component","metamodel":"CGraphV2","namespace":"SW_Impl_C_Tiger_Detection"},
+{"attributes":{"in_corpus":true,"name":"platform","path":"6-sw-impl-c/src/platform","stable_path":"component::6-sw-impl-c/src/platform"},"concept":"c_component","metamodel":"CGraphV2","namespace":"SW_Impl_C_Tiger_Detection"},
+{"attributes":{"in_corpus":true,"name":"services","path":"6-sw-impl-c/src/services","stable_path":"component::6-sw-impl-c/src/services"},"concept":"c_component","metamodel":"CGraphV2","namespace":"SW_Impl_C_Tiger_Detection"},
+{"attributes":{"in_corpus":true,"name":"src","path":"6-sw-impl-c/src","stable_path":"component::6-sw-impl-c/src"},"concept":"c_component","metamodel":"CGraphV2","namespace":"SW_Impl_C_Tiger_Detection"}
+]

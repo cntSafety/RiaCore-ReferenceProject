@@ -1,0 +1,9 @@
+{"stable_path":"component::6-sw-impl-c","attributes":{"name":"6-sw-impl-c","path":"6-sw-impl-c","in_corpus":true}}
+{"stable_path":"component::6-sw-impl-c/src","attributes":{"name":"src","path":"6-sw-impl-c/src","in_corpus":true}}
+{"stable_path":"component::6-sw-impl-c/src/app","attributes":{"name":"app","path":"6-sw-impl-c/src/app","in_corpus":true}}
+{"stable_path":"component::6-sw-impl-c/src/debug","attributes":{"name":"debug","path":"6-sw-impl-c/src/debug","in_corpus":true}}
+{"stable_path":"component::6-sw-impl-c/src/logging","attributes":{"name":"logging","path":"6-sw-impl-c/src/logging","in_corpus":true}}
+{"stable_path":"component::6-sw-impl-c/src/platform","attributes":{"name":"platform","path":"6-sw-impl-c/src/platform","in_corpus":true}}
+{"stable_path":"component::6-sw-impl-c/src/platform/drivers","attributes":{"name":"drivers","path":"6-sw-impl-c/src/platform/drivers","in_corpus":true}}
+{"stable_path":"component::6-sw-impl-c/src/platform/os","attributes":{"name":"os","path":"6-sw-impl-c/src/platform/os","in_corpus":true}}
+{"stable_path":"component::6-sw-impl-c/src/services","attributes":{"name":"services","path":"6-sw-impl-c/src/services","in_corpus":true}}

@@ -1,0 +1,93 @@
+# TigerDetectionArchitecture: the structure of the Tiger detection software.
+#
+# A PARTIAL USER MODEL is a fragment that only has meaning inside a complete
+# user model that includes it. This one holds what every variant of the model
+# shares: the elements, their decomposition (`contains`) and the intended
+# signal flow (`sends`). Permissions, requirements, prohibitions and the
+# top-down mappings live in the complete user models
+# (TigerDetectionStrict.riad, TigerDetectionPermissive.riad).
+#
+# Layering (top to bottom):
+#
+#   Application   TigerDetectionApp, WarningManager, OperatorInterface
+#   Services      Fusion, SensorAcquisition
+#   Platform      Os, IoHw, Watchdog (Watchdog is defined in the C code)
+#   Maintenance   EventLog  (a separate "other" subsystem beside the layers)
+#
+# Component names follow the ARXML software architecture (4-sw-arch-arxml)
+# where the code has a counterpart: TigerDetectionApp, WarningManager,
+# OperatorInterface, Fusion. The four acquisition components of the ARXML
+# model are implemented by one SensorAcquisition service here.
+
+PARTIAL USER MODEL TigerDetectionArchitecture;
+
+# A partial never imports a library. It states which libraries the complete
+# model must import, so that one library is never imported twice with
+# different profiles. M05 fails if the including model does not import them.
+ASSERT IMPORTED LIBRARY RiaD;
+ASSERT IMPORTED LIBRARY TigerDetectionLibrary;
+
+# Item instances (type Signal from TigerDetectionLibrary). They are defined at
+# the root, outside the system, so that the wildcards below, which select
+# what is defined inside the system, never select a signal.
+DEFINE Signal CameraFrame;
+DEFINE Signal LidarScan;
+DEFINE Signal FusedPerceptionInput;
+DEFINE Signal TrackingHint;
+DEFINE Signal DetectionResult;
+DEFINE Signal ControlCommand;
+DEFINE Signal SystemStatus;
+DEFINE Signal WarningCommand;
+
+# The system. <tds> is a short name: TigerDetectionSW and tds are
+# interchangeable everywhere.
+DEFINE System TigerDetectionSW<tds> {
+
+    DEFINE Domain Application {
+        DEFINE Component TigerDetectionApp;
+        DEFINE Component WarningManager;
+        DEFINE Component OperatorInterface;
+        # Scope is visibility only: nesting does not relate elements.
+        # Containment is stated explicitly. `.` is this element
+        # (Application), `*` everything defined directly in its body.
+        DEFINE (.)-[contains]->(*);
+    };
+
+    DEFINE Domain Services {
+        DEFINE Component Fusion;
+        DEFINE Component SensorAcquisition;
+        DEFINE (.)-[contains]->(*);
+    };
+
+    DEFINE Domain Platform {
+        DEFINE Component Os;
+        DEFINE Component IoHw;
+        # One fact per child instead of the wildcard: the third component of
+        # this domain, Watchdog, is defined bottom-up by a RiaD block in
+        # 6-sw-impl-c/src/platform/drivers/watchdog.h, which also states its
+        # own containment fact. Writing the two facts here explicitly keeps
+        # each fact in exactly one place.
+        DEFINE (.)-[contains]->(Os);
+        DEFINE (.)-[contains]->(IoHw);
+    };
+
+    DEFINE Domain Maintenance {
+        DEFINE Component EventLog;
+        DEFINE (.)-[contains]->(*);
+    };
+
+    DEFINE (.)-[contains]->(*);
+
+    # Intended signal flow, after the connectors of the ARXML composition.
+    # `sends` is a declared relation: these statements are facts of the model
+    # and are checked within the model only (permitted by the library, items
+    # of type Signal). Names inside this body resolve from the System scope
+    # outward, so `Services::Fusion` and the root-level signal names work.
+    DEFINE (Services::SensorAcquisition)-[sends : CameraFrame, LidarScan]->(Services::Fusion);
+    DEFINE (Services::Fusion)-[sends : FusedPerceptionInput]->(Application::TigerDetectionApp);
+    DEFINE (Application::TigerDetectionApp)-[sends : TrackingHint]->(Services::Fusion);
+    DEFINE (Application::TigerDetectionApp)-[sends : DetectionResult, SystemStatus]->(Application::WarningManager);
+    DEFINE (Application::TigerDetectionApp)-[sends : SystemStatus]->(Application::OperatorInterface);
+    DEFINE (Application::OperatorInterface)-[sends : ControlCommand]->(Application::TigerDetectionApp);
+    DEFINE (Application::WarningManager)-[sends : WarningCommand]->(Platform::IoHw);
+};

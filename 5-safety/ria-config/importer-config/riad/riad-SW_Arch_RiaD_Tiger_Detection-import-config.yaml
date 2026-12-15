@@ -1,0 +1,27 @@
+# RiaD architecture model of the Tiger detection software (strict user model).
+#
+# Every path is relative to the WORKSPACE ROOT (this workspace is 5-safety/
+# inside the ref-project repository), never to this file's own location.
+#
+# project_dir is the ref-project root: the RiaD search path, IMPORT MODEL FROM
+# "6-sw-impl-c/src/**" (marker comments in the C sources) and the MAP patterns
+# of ../7-sw-arch-riad are relative to it. No file outside it is read.
+#
+# Imported by default into this workspace. The reflexion check runs the model
+# against the C code graph namespace SW_Impl_C_Tiger_Detection:
+#   ria reflexion evaluate --working-dir . --namespace SW_Arch_RiaD_Tiger_Detection
+# The expected result is ../7-sw-arch-riad/expected-reflexion.json, run
+# "cgraph-strict".
+namespace: SW_Arch_RiaD_Tiger_Detection
+source_name: "Tiger Detection SW architecture (RiaD)"
+sourceType: riad_model
+project_dir: ".."
+model: "TigerDetectionStrict"
+files:
+  include:
+    - "7-sw-arch-riad/**/*.riad"
+  exclude: []
+profiles: []
+implementation_namespaces:
+  - SW_Impl_C_Tiger_Detection
+fail_on: error

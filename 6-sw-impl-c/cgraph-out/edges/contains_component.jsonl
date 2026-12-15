@@ -1,0 +1,8 @@
+{"source":"component::6-sw-impl-c","target":"component::6-sw-impl-c/src","attributes":{}}
+{"source":"component::6-sw-impl-c/src","target":"component::6-sw-impl-c/src/app","attributes":{}}
+{"source":"component::6-sw-impl-c/src","target":"component::6-sw-impl-c/src/debug","attributes":{}}
+{"source":"component::6-sw-impl-c/src","target":"component::6-sw-impl-c/src/logging","attributes":{}}
+{"source":"component::6-sw-impl-c/src","target":"component::6-sw-impl-c/src/platform","attributes":{}}
+{"source":"component::6-sw-impl-c/src","target":"component::6-sw-impl-c/src/services","attributes":{}}
+{"source":"component::6-sw-impl-c/src/platform","target":"component::6-sw-impl-c/src/platform/drivers","attributes":{}}
+{"source":"component::6-sw-impl-c/src/platform","target":"component::6-sw-impl-c/src/platform/os","attributes":{}}

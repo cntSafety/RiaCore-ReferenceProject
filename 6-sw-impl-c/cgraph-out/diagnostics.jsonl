@@ -1,0 +1,24 @@
+{"severity":"info","rule":"indirect_call_not_resolved","detail":"call through variable 'iohw_buttonCallback' in IoHw_PollButtons","file":"6-sw-impl-c/src/platform/drivers/io_hw.c","line":90}
+{"severity":"info","rule":"indirect_call_not_resolved","detail":"call through member 'entry' in Os_Run","file":"6-sw-impl-c/src/platform/os/os.c","line":64}
+{"severity":"info","rule":"system_include_not_modelled","detail":"#include <stddef.h>","file":"6-sw-impl-c/src/app/main.c","line":11}
+{"severity":"info","rule":"system_include_not_modelled","detail":"#include <stdint.h>","file":"6-sw-impl-c/src/app/operator_if.h","line":11}
+{"severity":"info","rule":"system_include_not_modelled","detail":"#include <stddef.h>","file":"6-sw-impl-c/src/app/tiger_app.c","line":8}
+{"severity":"info","rule":"system_include_not_modelled","detail":"#include <stdbool.h>","file":"6-sw-impl-c/src/app/tiger_app.h","line":12}
+{"severity":"info","rule":"system_include_not_modelled","detail":"#include <stdint.h>","file":"6-sw-impl-c/src/app/tiger_app.h","line":13}
+{"severity":"info","rule":"system_include_not_modelled","detail":"#include <stdbool.h>","file":"6-sw-impl-c/src/app/warning_mgr.c","line":8}
+{"severity":"info","rule":"system_include_not_modelled","detail":"#include <stdint.h>","file":"6-sw-impl-c/src/app/warning_mgr.h","line":12}
+{"severity":"info","rule":"system_include_not_modelled","detail":"#include <stddef.h>","file":"6-sw-impl-c/src/logging/event_log.c","line":12}
+{"severity":"info","rule":"system_include_not_modelled","detail":"#include <stdbool.h>","file":"6-sw-impl-c/src/logging/event_log.h","line":14}
+{"severity":"info","rule":"system_include_not_modelled","detail":"#include <stdint.h>","file":"6-sw-impl-c/src/logging/event_log.h","line":15}
+{"severity":"info","rule":"system_include_not_modelled","detail":"#include <stddef.h>","file":"6-sw-impl-c/src/platform/drivers/io_hw.c","line":8}
+{"severity":"info","rule":"system_include_not_modelled","detail":"#include <stdbool.h>","file":"6-sw-impl-c/src/platform/drivers/io_hw.h","line":13}
+{"severity":"info","rule":"system_include_not_modelled","detail":"#include <stdint.h>","file":"6-sw-impl-c/src/platform/drivers/io_hw.h","line":14}
+{"severity":"info","rule":"system_include_not_modelled","detail":"#include <stdbool.h>","file":"6-sw-impl-c/src/platform/drivers/watchdog.h","line":21}
+{"severity":"info","rule":"system_include_not_modelled","detail":"#include <stdint.h>","file":"6-sw-impl-c/src/platform/drivers/watchdog.h","line":22}
+{"severity":"info","rule":"system_include_not_modelled","detail":"#include <stddef.h>","file":"6-sw-impl-c/src/platform/os/os.c","line":8}
+{"severity":"info","rule":"system_include_not_modelled","detail":"#include <stdint.h>","file":"6-sw-impl-c/src/platform/os/os.h","line":12}
+{"severity":"info","rule":"system_include_not_modelled","detail":"#include <stddef.h>","file":"6-sw-impl-c/src/services/fusion.c","line":8}
+{"severity":"info","rule":"system_include_not_modelled","detail":"#include <stdbool.h>","file":"6-sw-impl-c/src/services/fusion.h","line":14}
+{"severity":"info","rule":"system_include_not_modelled","detail":"#include <stdint.h>","file":"6-sw-impl-c/src/services/fusion.h","line":15}
+{"severity":"info","rule":"system_include_not_modelled","detail":"#include <stdbool.h>","file":"6-sw-impl-c/src/services/sensor_acq.h","line":14}
+{"severity":"info","rule":"system_include_not_modelled","detail":"#include <stdint.h>","file":"6-sw-impl-c/src/services/sensor_acq.h","line":15}

@@ -1,0 +1,39 @@
+# ALTERNATIVE VARIANT - not imported into the committed workspace.
+#
+# The same C code (../6-sw-impl-c) indexed by the external tool
+# @colbymchenry/codegraph 1.6.7 instead of the deterministic CGraph scan
+# directory. The database is not committed (it holds time stamps and changes on
+# every run); regenerate it first, from the ref-project root:
+#   node 6-sw-impl-c/tools/codegraph-index.mjs      (needs npm network access)
+# then import it into a scratch copy of this workspace:
+#   ria import run --working-dir . --config ria-config/importer-config/codegraph/codegraph-SW_Impl_C_Tiger_Detection_Codegraph-import-config.yaml
+#   ria reflexion evaluate --working-dir . --namespace SW_Arch_RiaD_Tiger_Detection --impl SW_Impl_C_Tiger_Detection_Codegraph
+# Expected: ../7-sw-arch-riad/expected-reflexion.json, run "codegraph-strict".
+#
+# Every path is relative to the WORKSPACE ROOT (5-safety/), never to this file.
+# Codegraph's paths are relative to the folder it indexed; the index script
+# indexes a copy laid out as <tmp>/6-sw-impl-c/src, so the stable paths start
+# with 6-sw-impl-c/ like the CGraph ones.
+namespace: SW_Impl_C_Tiger_Detection_Codegraph
+source_name: "Tiger Detection C code (Codegraph)"
+sourceType: codegraph_db
+codegraph_dir: "../6-sw-impl-c/codegraph"
+project_dir: ".."
+elements:
+  structure: true
+  scopes: true
+  types: true
+  callables: true
+  data: true
+  imports_exports: true
+relationships:
+  calls: true
+  instantiates: true
+  references: true
+  imports: true
+  exports: true
+  inheritance: true
+  typing: true
+  framework: true
+include_paths: []
+exclude_paths: []

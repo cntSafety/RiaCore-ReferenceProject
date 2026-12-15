@@ -1,0 +1,8 @@
+build/
+*.obj
+*.exe
+# SQLite side files a reader or the index script may leave next to the
+# committed Codegraph database (the database itself is committed).
+codegraph/*.db-wal
+codegraph/*.db-shm
+codegraph/*.db-journal

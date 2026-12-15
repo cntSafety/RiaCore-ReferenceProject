@@ -1,0 +1,10 @@
+[
+{"attributes":{},"metamodel":"CGraphV2","namespace":"SW_Impl_C_Tiger_Detection","relationship":"contains_component","source_stable_id":"component::6-sw-impl-c","target_stable_id":"component::6-sw-impl-c/src"},
+{"attributes":{},"metamodel":"CGraphV2","namespace":"SW_Impl_C_Tiger_Detection","relationship":"contains_component","source_stable_id":"component::6-sw-impl-c/src","target_stable_id":"component::6-sw-impl-c/src/app"},
+{"attributes":{},"metamodel":"CGraphV2","namespace":"SW_Impl_C_Tiger_Detection","relationship":"contains_component","source_stable_id":"component::6-sw-impl-c/src","target_stable_id":"component::6-sw-impl-c/src/debug"},
+{"attributes":{},"metamodel":"CGraphV2","namespace":"SW_Impl_C_Tiger_Detection","relationship":"contains_component","source_stable_id":"component::6-sw-impl-c/src","target_stable_id":"component::6-sw-impl-c/src/logging"},
+{"attributes":{},"metamodel":"CGraphV2","namespace":"SW_Impl_C_Tiger_Detection","relationship":"contains_component","source_stable_id":"component::6-sw-impl-c/src","target_stable_id":"component::6-sw-impl-c/src/platform"},
+{"attributes":{},"metamodel":"CGraphV2","namespace":"SW_Impl_C_Tiger_Detection","relationship":"contains_component","source_stable_id":"component::6-sw-impl-c/src","target_stable_id":"component::6-sw-impl-c/src/services"},
+{"attributes":{},"metamodel":"CGraphV2","namespace":"SW_Impl_C_Tiger_Detection","relationship":"contains_component","source_stable_id":"component::6-sw-impl-c/src/platform","target_stable_id":"component::6-sw-impl-c/src/platform/drivers"},
+{"attributes":{},"metamodel":"CGraphV2","namespace":"SW_Impl_C_Tiger_Detection","relationship":"contains_component","source_stable_id":"component::6-sw-impl-c/src/platform","target_stable_id":"component::6-sw-impl-c/src/platform/os"}
+]

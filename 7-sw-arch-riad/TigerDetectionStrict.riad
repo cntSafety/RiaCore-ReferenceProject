@@ -1,0 +1,121 @@
+# TigerDetectionStrict: the complete user model of the Tiger detection
+# software, strict variant. This is the root that a RiaD run checks against
+# the code graph of 6-sw-impl-c.
+#
+# Teaching notes
+# - RiaD is closed by default: a dependency that no DEFINE permits is a
+#   divergence (R01). Every permission below is deliberate.
+# - DEFINE on the observed relation `depends_on` permits; it does not require.
+#   DEFINE EXISTS permits and requires (R03 if the code lacks it).
+#   ASSERT NOT forbids and always wins over a permission (R02).
+# - `depends_on` is LIFTED OVER `contains` (standard library RiaD): a
+#   statement about a domain covers every component inside it.
+# - Statement order does not matter; the model means the same in any order
+#   and across any number of files.
+# - Selected RiaD profile "migration" (run configuration) adds the tagged
+#   statements at the end of this file. Without it they are inactive.
+#
+# The expected result of the reflexion analysis is listed in
+# expected-reflexion.json next to this file.
+
+USER MODEL TigerDetectionStrict;
+
+IMPORT LIBRARY RiaD;
+IMPORT LIBRARY TigerDetectionLibrary;
+INCLUDE PARTIAL USER MODEL TigerDetectionArchitecture;
+
+# Marker comments in the C sources (`// @riad ...` lines and one
+# `@riad-begin` / `@riad-end` block). Paths in IMPORT MODEL FROM are relative
+# to the project root, and the run configuration of this example sets the
+# project root to the ref-project root (the folder holding 6-sw-impl-c and
+# 7-sw-arch-riad). The markers have no header, so their statements are
+# merged into the root scope of this model.
+IMPORT MODEL FROM "6-sw-impl-c/src/**";
+
+# ---------------------------------------------------------------------------
+# Top-down mapping
+#
+# Most files are mapped bottom-up by markers (`MAP ... TO .;` in the file).
+# The components without markers are mapped here by patterns over artifact
+# identities: project-root-relative POSIX paths of files, with `::symbol`
+# appended for symbols. Symbols inherit the mapping of their file.
+# 6-sw-impl-c/src/debug/trace_dump.c is mapped by nothing on purpose (R05).
+# ---------------------------------------------------------------------------
+
+# Glob: `*` stays within one path segment.
+MAP TigerDetectionSW::Services::Fusion TO "6-sw-impl-c/src/services/fusion.*";
+
+# REGEX (linear subset): sensor_acq.c and sensor_acq.h. `[.]` matches a
+# literal dot without an escape sequence in the string.
+MAP TigerDetectionSW::Services::SensorAcquisition TO REGEX "^6-sw-impl-c/src/services/sensor_acq[.][ch]$";
+
+# Glob: `**` crosses segments, so the whole logging folder maps to EventLog.
+MAP TigerDetectionSW::Maintenance::EventLog TO "6-sw-impl-c/src/logging/**";
+
+# ---------------------------------------------------------------------------
+# Permissions (DEFINE): what may depend on what.
+# ---------------------------------------------------------------------------
+
+# Layering, stated on the domains (lifted to their components). The short
+# name `tds` stands for TigerDetectionSW.
+DEFINE (tds::Application)-[depends_on]->(tds::Services);
+DEFINE (tds::Application)-[depends_on]->(tds::Platform);
+DEFINE (tds::Services)-[depends_on]->(tds::Platform);
+
+# Inside a layer. `::*` selects the components defined directly in the
+# domain, `::**` everything at any depth (here the same components; Watchdog
+# is included although it is defined in a marker comment).
+DEFINE (TigerDetectionSW::Application::*)-[depends_on]->(TigerDetectionSW::Application::*);
+DEFINE (TigerDetectionSW::Platform::**)-[depends_on]->(TigerDetectionSW::Platform::**);
+
+# The maintenance subsystem: who may write to the event log, and what the
+# event log itself may use.
+DEFINE (TigerDetectionSW::Application::*)-[depends_on]->(TigerDetectionSW::Maintenance::EventLog);
+DEFINE (TigerDetectionSW::Maintenance::EventLog)-[depends_on]->(TigerDetectionSW::Platform::Os);
+
+# Permitted, but the code does not use it: status "allowed, unused" (R08).
+# Acquisition errors may be logged; sensor_acq.c only counts them.
+DEFINE (TigerDetectionSW::Services::SensorAcquisition)-[depends_on]->(TigerDetectionSW::Maintenance::EventLog);
+
+# ---------------------------------------------------------------------------
+# Requirements (DEFINE EXISTS = DEFINE plus ASSERT): must exist in the code.
+# ---------------------------------------------------------------------------
+
+# Fusion must take its data from the acquisition service. The code does:
+# status "required, present".
+DEFINE EXISTS (TigerDetectionSW::Services::Fusion)-[depends_on]->(TigerDetectionSW::Services::SensorAcquisition);
+
+# The application must trigger the watchdog, so that a stalled application
+# causes a reset. The code lets the scheduler trigger it instead:
+# status "required, missing" (R03).
+DEFINE EXISTS (TigerDetectionSW::Application::TigerDetectionApp)-[depends_on]->(TigerDetectionSW::Platform::Watchdog);
+
+# ---------------------------------------------------------------------------
+# Prohibitions (ASSERT NOT): must not exist, whatever is permitted.
+# ---------------------------------------------------------------------------
+
+# The application pushes detections to the warning manager; the warning
+# manager must not call back into the application. The intra-layer DEFINE
+# above permits it, the prohibition wins. warning_mgr.c includes tiger_app.h
+# and calls TigerApp_GetDetection(): status "violated" (R02).
+ASSERT NOT (TigerDetectionSW::Application::WarningManager)-[depends_on]->(TigerDetectionSW::Application::TigerDetectionApp);
+
+# The maintenance subsystem must never depend on the application layer. The
+# code honours it: status "forbidden".
+ASSERT NOT (tds::Maintenance)-[depends_on]->(tds::Application);
+
+# Not stated on purpose: any permission from the platform layer to the
+# application layer. io_hw.c calls WarningMgr_ReportSensorFault(), an upward
+# call: status "divergent" (R01).
+
+# ---------------------------------------------------------------------------
+# RiaD profile "migration": statements that are active only when the run
+# configuration selects the profile for this user model. Profiles only add
+# statements; here the known upward call of the I/O driver is tolerated
+# while it is being reworked, so the divergence becomes convergent.
+# ---------------------------------------------------------------------------
+
+[profile:migration]
+{
+    DEFINE (TigerDetectionSW::Platform::IoHw)-[depends_on]->(TigerDetectionSW::Application::WarningManager);
+}

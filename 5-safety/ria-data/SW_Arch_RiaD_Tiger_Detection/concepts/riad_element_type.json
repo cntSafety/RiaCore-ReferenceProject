@@ -1,0 +1,5 @@
+[
+{"attributes":{"class_name":"riad_el_component","column":1,"library":"RiaD","line":6,"name":"Component","source_file":"<riad>/RiaD.riad","stable_path":"riad::type::element::Component"},"concept":"riad_element_type","metamodel":"RiaD_sw_arch_riad_tiger_detection","namespace":"SW_Arch_RiaD_Tiger_Detection"},
+{"attributes":{"class_name":"riad_el_domain","column":1,"library":"RiaD","line":5,"name":"Domain","source_file":"<riad>/RiaD.riad","stable_path":"riad::type::element::Domain"},"concept":"riad_element_type","metamodel":"RiaD_sw_arch_riad_tiger_detection","namespace":"SW_Arch_RiaD_Tiger_Detection"},
+{"attributes":{"class_name":"riad_el_system","column":1,"library":"RiaD","line":4,"name":"System","short_name":"sys","source_file":"<riad>/RiaD.riad","stable_path":"riad::type::element::System"},"concept":"riad_element_type","metamodel":"RiaD_sw_arch_riad_tiger_detection","namespace":"SW_Arch_RiaD_Tiger_Detection"}
+]

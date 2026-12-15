@@ -1,0 +1,42 @@
+# TigerDetectionPermissive: the complete user model of the Tiger detection
+# software, permissive variant.
+#
+# Teaching notes
+# - Same structure (the included partial) and the same mappings as
+#   TigerDetectionStrict.riad, but the standard library is imported with its
+#   RiaD profile "permissive": IMPORT LIBRARY RiaD[permissive] activates the
+#   library statement DEFINE (Component)-[depends_on]->(Component), so every
+#   dependency between two components is permitted.
+# - What remains are the hard rules: requirements (DEFINE EXISTS) and
+#   prohibitions (ASSERT NOT). This is a typical starting point when a model
+#   is introduced into an existing code base: first enforce the few rules
+#   that matter, then tighten the permissions step by step.
+# - TigerDetectionLibrary imports RiaD without profile; the profile lists of
+#   all imports of one library are united, so "permissive" is active.
+# - A run evaluates exactly one user model. The run configuration names
+#   either TigerDetectionStrict or TigerDetectionPermissive.
+
+USER MODEL TigerDetectionPermissive;
+
+IMPORT LIBRARY RiaD[permissive];
+IMPORT LIBRARY TigerDetectionLibrary;
+INCLUDE PARTIAL USER MODEL TigerDetectionArchitecture;
+
+# Marker comments; paths are relative to the project root, which the run
+# configuration sets to the ref-project root.
+IMPORT MODEL FROM "6-sw-impl-c/src/**";
+
+# Top-down mapping, as in the strict model.
+MAP TigerDetectionSW::Services::Fusion TO "6-sw-impl-c/src/services/fusion.*";
+MAP TigerDetectionSW::Services::SensorAcquisition TO REGEX "^6-sw-impl-c/src/services/sensor_acq[.][ch]$";
+MAP TigerDetectionSW::Maintenance::EventLog TO "6-sw-impl-c/src/logging/**";
+
+# Requirements: "required, present" and "required, missing" as in the strict
+# model.
+DEFINE EXISTS (TigerDetectionSW::Services::Fusion)-[depends_on]->(TigerDetectionSW::Services::SensorAcquisition);
+DEFINE EXISTS (TigerDetectionSW::Application::TigerDetectionApp)-[depends_on]->(TigerDetectionSW::Platform::Watchdog);
+
+# Prohibitions: a prohibition wins over the library permission, so the call
+# from WarningManager into TigerDetectionApp is still "violated".
+ASSERT NOT (TigerDetectionSW::Application::WarningManager)-[depends_on]->(TigerDetectionSW::Application::TigerDetectionApp);
+ASSERT NOT (tds::Maintenance)-[depends_on]->(tds::Application);
