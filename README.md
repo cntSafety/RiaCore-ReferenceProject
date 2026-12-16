@@ -57,6 +57,13 @@ divergent, violated, required but missing, and so on. The code contains a few
 architecture deviations on purpose; each is marked in the source with a comment
 that starts with `INTENTIONAL (tutorial,`. See the README of each folder.
 
+The same architecture can be checked against the AUTOSAR software architecture
+of `4-sw-arch-arxml` instead of the code: the RiaD model `TigerDetectionArxml`
+maps its components to AUTOSAR paths, partly from RiaD statements written into
+the ARXML itself (bottom-up), and the assembly connectors of the composition
+are the observed dependencies. See
+[Checking the AUTOSAR architecture](#checking-the-autosar-architecture) below.
+
 These two folders need a RiaCore build with the RiaD importer
 (`io.riacore.importer.riad`, RiaCore v0.7.2 or later).
 
@@ -70,12 +77,14 @@ reflexion analysis that checks one against the other:
 | `SW_Impl_C_Tiger_Detection` | code graph of `6-sw-impl-c` (from `6-sw-impl-c/cgraph-out`) | importer configuration `cgraph/cgraph-SW_Impl_C_Tiger_Detection-import-config.yaml` |
 | `SW_Arch_RiaD_Tiger_Detection` | RiaD model `TigerDetectionStrict` | importer configuration `riad/riad-SW_Arch_RiaD_Tiger_Detection-import-config.yaml` |
 | `SW_Reflexion_Tiger_Detection` | Reflexion Analysis, connected to the two namespaces above, with the result of its last run | **Add Analysis** → Reflexion Analysis |
+| `SW_Arch_RiaD_Tiger_Detection_Arxml` | RiaD model `TigerDetectionArxml`, mapped to the ARXML | importer configuration `riad/riad-SW_Arch_RiaD_Tiger_Detection_Arxml-import-config.yaml` |
+| `SW_Reflexion_Arxml_Tiger_Detection` | Reflexion Analysis, connected to `SW_Arch_RiaD_Tiger_Detection_Arxml` and the ARXML namespace `SW_Arch_Arxml_Tiger_Detection`, with the result of its last run | **Add Analysis** → Reflexion Analysis |
 
 The importer configurations are in `5-safety/ria-config/importer-config/`. All
 paths in them are relative to `5-safety`. The RiaD import contains only the
 model; which code it is checked against is decided by the analysis: it uses the
 one connected RiaD namespace as the model and every other connected imported
-namespace as code. Two more configurations are provided but not imported, to
+namespace as the implementation: a code graph or an ARXML import. Two more configurations are provided but not imported, to
 keep the workspace reproducible:
 
 - `codegraph/codegraph-SW_Impl_C_Tiger_Detection_Codegraph-import-config.yaml`:
@@ -102,7 +111,7 @@ In RiaCore:
    `SW_Reflexion_Tiger_Detection`.
 4. Connect both imported namespaces to the analysis on the canvas (drag from
    each import tile to the analysis tile). The analysis tile then shows the
-   RiaD model and one code namespace as its inputs.
+   RiaD model and one implementation namespace as its inputs.
 5. Click **Run** on the analysis tile. The result is stored in the analysis.
 6. Click **Open** to see it.
 
@@ -127,8 +136,51 @@ tile shows **Outdated**) until you run it again.
 Click **Open** on the tile of `SW_Reflexion_Tiger_Detection`. The view draws
 the components nested in their domains and colours each dependency by its
 status. Selecting a dependency lists the RiaD statements that decide it and
-the code that implements it. The findings are listed beside the diagram. The
-RiaD namespace itself opens in the normal model browser, like any import.
+the code that implements it. The findings are listed beside the diagram.
+
+**View** on the RiaD import tile opens the model browser on the model itself:
+its elements nested in their domains and the relationships the rules declare,
+permit, require or prohibit. When a safety analysis is connected to the RiaD
+namespace, the browser models malfunctions on the elements and lists the RiaD
+rules that mitigate them. Every box of the diagram can be dragged, frames
+included; the positions are stored in the workspace (`ria-data/universe`), so
+they survive a re-import of the model and travel with the workspace in git.
+**Reset layout** returns the drawing to the automatic layout.
+
+### Checking the AUTOSAR architecture
+
+`SW_Reflexion_Arxml_Tiger_Detection` checks the RiaD model `TigerDetectionArxml`
+against the ARXML import `SW_Arch_Arxml_Tiger_Detection` of `4-sw-arch-arxml`.
+The model shares its elements and rules with the C variants
+(`TigerDetectionArchitecture`); only the mapping differs:
+
+- **Bottom-up**: an AUTOSAR element carries RiaD statements in a special data
+  group `<SDG GID="RiaD">` (or in an XML comment that starts with `@riad`).
+  `MAP tds::Services::Fusion TO .;` maps the element that carries it, with
+  everything below it (ports, behaviour); `..` is the element around it. The
+  four acquisition SWCs even define their sub-component of SensorAcquisition
+  there. `IMPORT MODEL FROM "4-sw-arch-arxml/**/*.arxml";` in the model reads
+  these statements; `4-sw-arch-arxml/generate_arxml.py` writes them.
+- **Top-down**: `MAP … TO "TigerDetectionSW/OperatorInterface/**";` maps by
+  glob over AUTOSAR paths, as for files in the C variants.
+
+Each assembly connector of the composition is a dependency of the requester
+port's SWC on the provider port's SWC (a receiver depends on the sender, a
+client on its server); a component prototype counts as its SWC type. The
+example contains one divergent, one violated and one missing required
+dependency on purpose; the expected result is
+`7-sw-arch-riad/expected-reflexion-arxml.json`. From `5-safety`:
+
+```
+riacore import run --working-dir . --config ria-config/importer-config/riad/riad-SW_Arch_RiaD_Tiger_Detection_Arxml-import-config.yaml
+riacore namespaces create-authored --working-dir . --namespace SW_Reflexion_Arxml_Tiger_Detection --profile-id reflexion-analysis-core
+riacore connections connect --working-dir . --imported SW_Arch_RiaD_Tiger_Detection_Arxml --analysis SW_Reflexion_Arxml_Tiger_Detection
+riacore connections connect --working-dir . --imported SW_Arch_Arxml_Tiger_Detection --analysis SW_Reflexion_Arxml_Tiger_Detection
+riacore reflexion run --working-dir . --analysis SW_Reflexion_Arxml_Tiger_Detection --format text --fail-on never
+```
+
+Re-import the RiaD model after changing a `.riad` file or a RiaD statement in
+the ARXML.
 
 ### Running the check from the command line
 

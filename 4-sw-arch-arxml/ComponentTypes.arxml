@@ -9,6 +9,15 @@
           <DESC>
             <L-2 L="EN">SW requirements: SWREQ_SEN_001, SWREQ_SEN_005, SWREQ_SEN_006, SWREQ_ODD_005, SWREQ_ODD_006.</L-2>
           </DESC>
+          <ADMIN-DATA>
+            <SDGS>
+              <SDG GID="RiaD">
+                <SD>DEFINE Component tds::Services::SensorAcquisition::CameraAcquisition;</SD>
+                <SD>DEFINE (tds::Services::SensorAcquisition)-[contains]-&gt;(tds::Services::SensorAcquisition::CameraAcquisition);</SD>
+                <SD>MAP tds::Services::SensorAcquisition::CameraAcquisition TO .;</SD>
+              </SDG>
+            </SDGS>
+          </ADMIN-DATA>
           <PORTS>
             <P-PORT-PROTOTYPE UUID="E84F95EB-1092-5495-81DA-59F319FE19DC">
               <SHORT-NAME>rgbDataOut</SHORT-NAME>
@@ -31,6 +40,15 @@
           <DESC>
             <L-2 L="EN">SW requirements: SWREQ_SEN_003, SWREQ_SEN_005, SWREQ_SEN_006, SWREQ_ODD_006, SWREQ_SEN_007.</L-2>
           </DESC>
+          <ADMIN-DATA>
+            <SDGS>
+              <SDG GID="RiaD">
+                <SD>DEFINE Component tds::Services::SensorAcquisition::InfraredAcquisition;</SD>
+                <SD>DEFINE (tds::Services::SensorAcquisition)-[contains]-&gt;(tds::Services::SensorAcquisition::InfraredAcquisition);</SD>
+                <SD>MAP tds::Services::SensorAcquisition::InfraredAcquisition TO .;</SD>
+              </SDG>
+            </SDGS>
+          </ADMIN-DATA>
           <PORTS>
             <P-PORT-PROTOTYPE UUID="22B41028-951F-50F2-BD42-553AF7CDF317">
               <SHORT-NAME>irDataOut</SHORT-NAME>
@@ -53,6 +71,15 @@
           <DESC>
             <L-2 L="EN">SW requirements: SWREQ_SEN_002, SWREQ_SEN_005, SWREQ_SEN_006, SWREQ_ODD_004, SWREQ_ODD_006.</L-2>
           </DESC>
+          <ADMIN-DATA>
+            <SDGS>
+              <SDG GID="RiaD">
+                <SD>DEFINE Component tds::Services::SensorAcquisition::LidarAcquisition;</SD>
+                <SD>DEFINE (tds::Services::SensorAcquisition)-[contains]-&gt;(tds::Services::SensorAcquisition::LidarAcquisition);</SD>
+                <SD>MAP tds::Services::SensorAcquisition::LidarAcquisition TO .;</SD>
+              </SDG>
+            </SDGS>
+          </ADMIN-DATA>
           <PORTS>
             <P-PORT-PROTOTYPE UUID="6CEB547A-3526-5F72-BF98-36A62E9B6CB2">
               <SHORT-NAME>lidarScanOut</SHORT-NAME>
@@ -75,6 +102,15 @@
           <DESC>
             <L-2 L="EN">SW requirements: SWREQ_ODD_001.</L-2>
           </DESC>
+          <ADMIN-DATA>
+            <SDGS>
+              <SDG GID="RiaD">
+                <SD>DEFINE Component tds::Services::SensorAcquisition::AmbientSensorsDriver;</SD>
+                <SD>DEFINE (tds::Services::SensorAcquisition)-[contains]-&gt;(tds::Services::SensorAcquisition::AmbientSensorsDriver);</SD>
+                <SD>MAP tds::Services::SensorAcquisition::AmbientSensorsDriver TO .;</SD>
+              </SDG>
+            </SDGS>
+          </ADMIN-DATA>
           <PORTS>
             <P-PORT-PROTOTYPE UUID="E90D7739-6130-58F9-84AC-F550CEE7E7C9">
               <SHORT-NAME>lightDataOut</SHORT-NAME>
@@ -111,6 +147,13 @@
           <DESC>
             <L-2 L="EN">SW requirements: SWREQ_SEN_004, SWREQ_SEN_005, SWREQ_SEN_006, SWREQ_ALG_002, SWREQ_ODD_001, SWREQ_ODD_004, SWREQ_ODD_005, SWREQ_ODD_006, SWREQ_ENV_001, SWREQ_ENV_002, SWREQ_ENV_004, SWREQ_SEN_007.</L-2>
           </DESC>
+          <ADMIN-DATA>
+            <SDGS>
+              <SDG GID="RiaD">
+                <SD>MAP tds::Services::Fusion TO .;</SD>
+              </SDG>
+            </SDGS>
+          </ADMIN-DATA>
           <PORTS>
             <P-PORT-PROTOTYPE UUID="46E3702B-E916-5679-A878-5B81E563F912">
               <SHORT-NAME>fusedOut</SHORT-NAME>
@@ -203,6 +246,13 @@
           <DESC>
             <L-2 L="EN">SW requirements: SWREQ_ALG_001, SWREQ_ALG_002, SWREQ_ALG_003, SWREQ_ALG_004, SWREQ_ALG_005, SWREQ_SM_001, SWREQ_SM_002, SWREQ_SM_003, SWREQ_SM_004, SWREQ_SM_005, SWREQ_ODD_002, SWREQ_ODD_003, SWREQ_ENV_001, SWREQ_ENV_002, SWREQ_ENV_003, SWREQ_ENV_004, SWREQ_SEN_007.</L-2>
           </DESC>
+          <ADMIN-DATA>
+            <SDGS>
+              <SDG GID="RiaD">
+                <SD>MAP tds::Application::TigerDetectionApp TO .;</SD>
+              </SDG>
+            </SDGS>
+          </ADMIN-DATA>
           <PORTS>
             <P-PORT-PROTOTYPE UUID="CD77A2AF-6996-5729-B5E9-4881575B40D0">
               <SHORT-NAME>detectionOut</SHORT-NAME>
@@ -260,6 +310,13 @@
           <DESC>
             <L-2 L="EN">SW requirements: SWREQ_WRN_001, SWREQ_WRN_002, SWREQ_WRN_003, SWREQ_WRN_004, SWREQ_WRN_005, SWREQ_SM_005, SWREQ_ODD_002.</L-2>
           </DESC>
+          <ADMIN-DATA>
+            <SDGS>
+              <SDG GID="RiaD">
+                <SD>MAP tds::Application::WarningManager TO .;</SD>
+              </SDG>
+            </SDGS>
+          </ADMIN-DATA>
           <PORTS>
             <P-PORT-PROTOTYPE UUID="B7ED7BAD-EB42-5E71-A007-098E2EB9C872">
               <SHORT-NAME>acousticOut</SHORT-NAME>

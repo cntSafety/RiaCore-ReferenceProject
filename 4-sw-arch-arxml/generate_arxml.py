@@ -12,6 +12,11 @@ temporal confirmation, and operational state. DESC notes hold SW
 requirement allocations. System requirement links remain in the SW RST
 requirements' satisfies attributes.
 
+ADMIN-DATA special data groups with GID "RiaD" hold the bottom-up mapping of
+the RiaD architecture model (../7-sw-arch-riad, user model TigerDetectionArxml):
+RiaD statements in which `.` is the AUTOSAR element carrying the group. They
+are defined in RIAD_ANNOTATIONS below.
+
 Usage:
     python3 -m pip install autosar-data
     python3 generate_arxml.py --overwrite
@@ -290,6 +295,33 @@ INTERFACE_REQUIREMENTS = {
     "SRI_SystemStatus": ("SWREQ_SM_004", "SWREQ_SM_005", "SWREQ_ODD_002", "SWREQ_SEN_007"),
 }
 
+# Bottom-up mapping for the RiaD reflexion analysis (../7-sw-arch-riad,
+# TigerDetectionArxml.riad). Each entry becomes an ADMIN-DATA special data
+# group <SDG GID="RiaD"> on the named element, one <SD> per RiaD statement.
+# In these statements `.` is the AUTOSAR element that carries the group, and
+# `..` the element (here: package) around it. A `.` mapping covers everything
+# below its element in the AUTOSAR path (ports, and in a composition its
+# component prototypes and connectors). OperatorInterface and the composition
+# have no entry on purpose: the user model maps them top-down by globs over
+# AUTOSAR paths.
+_ACQUISITION = "tds::Services::SensorAcquisition"
+RIAD_ANNOTATIONS = {
+    # The four acquisition SWCs refine the RiaD component SensorAcquisition:
+    # each defines a sub-component bottom-up, states its containment and maps
+    # itself (ports inherit the mapping of their SWC).
+    **{
+        f"swc:{name}": (
+            f"DEFINE Component {_ACQUISITION}::{name};",
+            f"DEFINE ({_ACQUISITION})-[contains]->({_ACQUISITION}::{name});",
+            f"MAP {_ACQUISITION}::{name} TO .;",
+        )
+        for name in ("CameraAcquisition", "InfraredAcquisition", "LidarAcquisition", "AmbientSensorsDriver")
+    },
+    "swc:Fusion": ("MAP tds::Services::Fusion TO .;",),
+    "swc:TigerDetectionApp": ("MAP tds::Application::TigerDetectionApp TO .;",),
+    "swc:WarningManager": ("MAP tds::Application::WarningManager TO .;",),
+}
+
 CONNECTIONS = (
     ("CameraAcquisition", "rgbDataOut", "Fusion", "rgbIn"),
     ("InfraredAcquisition", "irDataOut", "Fusion", "irIn"),
@@ -346,6 +378,13 @@ def requirement_note(element: Element, requirements: tuple[str, ...]) -> None:
     paragraph = element.create_sub_element("DESC").create_sub_element("L-2")
     paragraph.set_attribute("L", "EN")
     paragraph.character_data = f"SW requirements: {', '.join(requirements)}."
+
+
+def riad_annotation(element: Element, statements: tuple[str, ...]) -> None:
+    group = element.create_sub_element("ADMIN-DATA").create_sub_element("SDGS").create_sub_element("SDG")
+    group.set_attribute("GID", "RiaD")
+    for statement in statements:
+        group.create_sub_element("SD").character_data = statement
 
 
 def validate_requirement_allocations() -> None:
@@ -419,6 +458,8 @@ def build_model(output: Path) -> AutosarModel:
             f"swc:{component_name}",
         )
         requirement_note(swc, COMPONENT_REQUIREMENTS[component_name])
+        if f"swc:{component_name}" in RIAD_ANNOTATIONS:
+            riad_annotation(swc, RIAD_ANNOTATIONS[f"swc:{component_name}"])
         swc_ports = swc.create_sub_element("PORTS")
         for port_name, interface_name in definition["provides"]:
             port = named(

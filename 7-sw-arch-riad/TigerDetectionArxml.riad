@@ -1,0 +1,118 @@
+# TigerDetectionArxml: the complete user model of the Tiger detection
+# software, checked against the AUTOSAR software architecture
+# (4-sw-arch-arxml) instead of the C code.
+#
+# Teaching notes
+# - Same structure as the C variants: this model includes the partial
+#   TigerDetectionArchitecture, so the elements, their decomposition and the
+#   intended signal flow are shared. Only the mappings and the rules differ.
+# - The implementation is an ARXML namespace (AUTOSAR importer). Its artifact
+#   identities are AUTOSAR paths such as /TigerDetectionSW/Fusion or
+#   /TigerDetectionSW/Fusion/fusedOut (a port). A port belongs to its SWC.
+# - What is observed: every ASSEMBLY-SW-CONNECTOR is a dependency of the
+#   requester side on the provider side (a receiver depends on the sender of
+#   its data, a client on its server), drawn between the elements the two
+#   SWCs map to. `depends_on` of the standard library observes it.
+# - A component prototype in the composition stands for its SWC type, so
+#   the prototypes need no mapping of their own.
+#
+# The expected result of the reflexion analysis is listed in
+# expected-reflexion-arxml.json next to this file.
+
+USER MODEL TigerDetectionArxml;
+
+IMPORT LIBRARY RiaD;
+IMPORT LIBRARY TigerDetectionLibrary;
+INCLUDE PARTIAL USER MODEL TigerDetectionArchitecture;
+
+# ---------------------------------------------------------------------------
+# Bottom-up mapping
+#
+# The ARXML carries RiaD statements in AUTOSAR special data groups:
+#
+#   <APPLICATION-SW-COMPONENT-TYPE>
+#     <SHORT-NAME>Fusion</SHORT-NAME>
+#     <ADMIN-DATA><SDGS><SDG GID="RiaD">
+#       <SD>MAP tds::Services::Fusion TO .;</SD>
+#     </SDG></SDGS></ADMIN-DATA>
+#
+# In an ARXML file `.` is the AUTOSAR element that carries the statement and
+# `..` the element around it. The four acquisition SWCs go further: each
+# defines a sub-component of SensorAcquisition bottom-up (DEFINE plus its
+# `contains` fact) and maps itself to it, so the model is refined by the
+# ARXML. The annotations are written by ../4-sw-arch-arxml/generate_arxml.py.
+# ---------------------------------------------------------------------------
+
+IMPORT MODEL FROM "4-sw-arch-arxml/**/*.arxml";
+
+# ---------------------------------------------------------------------------
+# Top-down mapping: globs over AUTOSAR paths. A leading `/` is optional.
+# ---------------------------------------------------------------------------
+
+# OperatorInterface carries no annotation: its SWC and its ports (`/**`
+# matches zero or more segments, so the SWC itself is included).
+MAP tds::Application::OperatorInterface TO "TigerDetectionSW/OperatorInterface/**";
+
+# The composition belongs to the system as a whole. The glob names the
+# composition only: its component prototypes stand for their SWC types (a
+# prototype takes the mapping of its type), so the prototype
+# Fusion_Instance belongs to Fusion. A `.` mapping in the composition's own
+# special data group would instead cover everything below it in the AUTOSAR
+# path, prototypes included, and map them to the system.
+MAP tds TO "TigerDetectionSW/TigerDetectionComposition";
+
+# Port interfaces and data types are contracts of the whole system. Their
+# data elements reference data types (a typing dependency); mapped to the
+# system element, these dependencies stay inside it and are not judged.
+MAP tds TO "PortInterfaces/**";
+MAP tds TO "AUTOSAR_Platform/**";
+
+# ---------------------------------------------------------------------------
+# Permissions (DEFINE)
+# ---------------------------------------------------------------------------
+
+# The application consumes the results of the services: status "convergent"
+# (TigerDetectionApp receives fused data, objects and capabilities from
+# Fusion).
+DEFINE (tds::Application)-[depends_on]->(tds::Services);
+
+# Inside the application layer every component may depend on
+# TigerDetectionApp (WarningManager and OperatorInterface receive its
+# detections and status): "convergent". Not stated on purpose: a permission
+# for TigerDetectionApp to depend on OperatorInterface. The ARXML connects
+# OperatorInterface.controlOut to TigerDetectionApp.controlIn: status
+# "divergent" (R01).
+DEFINE (tds::Application::*)-[depends_on]->(tds::Application::TigerDetectionApp);
+
+# The acquisition SWCs may use the I/O abstraction, but the ARXML has no I/O
+# SWC: status "allowed, unused" (R08).
+DEFINE (tds::Services::SensorAcquisition)-[depends_on]->(tds::Platform::IoHw);
+
+# ---------------------------------------------------------------------------
+# Requirements (DEFINE EXISTS)
+# ---------------------------------------------------------------------------
+
+# Fusion must take its data from the acquisition. `depends_on` is lifted
+# over `contains`, so the requirement covers the four acquisition
+# sub-components defined in the ARXML: status "required, present".
+DEFINE EXISTS (tds::Services::Fusion)-[depends_on]->(tds::Services::SensorAcquisition);
+
+# The warning manager must drive the warning devices through the I/O
+# abstraction. Its acoustic and visual outputs are not connected in the
+# ARXML: status "required, missing" (R03).
+DEFINE EXISTS (tds::Application::WarningManager)-[depends_on]->(tds::Platform::IoHw);
+
+# ---------------------------------------------------------------------------
+# Prohibitions (ASSERT NOT)
+# ---------------------------------------------------------------------------
+
+# The services must not depend on the application layer. Fusion requires the
+# tracking hint of TigerDetectionApp (connector
+# TigerDetectionApp_trackingHintOut_Fusion_trackingHintIn), an upward
+# dependency: status "violated" (R02). For the other pairs the rule holds:
+# status "forbidden".
+ASSERT NOT (tds::Services)-[depends_on]->(tds::Application);
+
+# The acquisition must not depend on fusion (no feedback into the sensor
+# chain). The ARXML honours it: status "forbidden".
+ASSERT NOT (tds::Services::SensorAcquisition)-[depends_on]->(tds::Services::Fusion);

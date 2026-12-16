@@ -1,0 +1,3 @@
+[
+{"attributes":{"libraries":"[{\"name\":\"RiaD\",\"profiles\":[]},{\"name\":\"TigerDetectionLibrary\",\"profiles\":[]}]","name":"TigerDetectionArxml","profiles":"[]","riad_version":1,"stable_path":"riad::model"},"concept":"riad_model","metamodel":"RiaD_sw_arch_riad_tiger_detection_arxml","namespace":"SW_Arch_RiaD_Tiger_Detection_Arxml"}
+]

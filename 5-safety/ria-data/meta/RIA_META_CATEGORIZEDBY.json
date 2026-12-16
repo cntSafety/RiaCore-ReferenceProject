@@ -1,7 +1,9 @@
 [
+{"dst_name":"REFLEXION_ANALYSIS","src_name":"SW_Arch_Arxml_Tiger_Detection"},
 {"dst_name":"SAFETY_ANALYSIS","src_name":"SW_Arch_Arxml_Tiger_Detection"},
 {"dst_name":"SOTIF_ANALYSIS","src_name":"SW_Arch_Arxml_Tiger_Detection"},
 {"dst_name":"REFLEXION_ANALYSIS","src_name":"SW_Arch_RiaD_Tiger_Detection"},
+{"dst_name":"REFLEXION_ANALYSIS","src_name":"SW_Arch_RiaD_Tiger_Detection_Arxml"},
 {"dst_name":"REFLEXION_ANALYSIS","src_name":"SW_Impl_C_Tiger_Detection"},
 {"dst_name":"SAFETY_ANALYSIS","src_name":"SW_Req_Tiger_Detection"},
 {"dst_name":"SOTIF_ANALYSIS","src_name":"SW_Req_Tiger_Detection"},

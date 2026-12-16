@@ -1,0 +1,30 @@
+# RiaD architecture model of the Tiger detection software, checked against the
+# AUTOSAR software architecture (user model TigerDetectionArxml).
+#
+# Every path is relative to the WORKSPACE ROOT (this workspace is 5-safety/
+# inside the ref-project repository), never to this file's own location.
+#
+# project_dir is the ref-project root: the RiaD search path, IMPORT MODEL FROM
+# "4-sw-arch-arxml/**/*.arxml" (RiaD statements in the special data groups
+# <SDG GID="RiaD"> of the ARXML) and the MAP patterns of ../7-sw-arch-riad are
+# relative to it. No file outside it is read.
+#
+# Imported by default into this workspace. The model is checked against the
+# ARXML namespace SW_Arch_Arxml_Tiger_Detection by the reflexion analysis
+# namespace SW_Reflexion_Arxml_Tiger_Detection, which both namespaces are
+# connected to. From this workspace (5-safety/):
+#   riacore import run --working-dir . --config ria-config/importer-config/riad/riad-SW_Arch_RiaD_Tiger_Detection_Arxml-import-config.yaml
+#   riacore reflexion run --working-dir . --analysis SW_Reflexion_Arxml_Tiger_Detection --format text
+# The expected result is ../7-sw-arch-riad/expected-reflexion-arxml.json, run
+# "arxml".
+namespace: SW_Arch_RiaD_Tiger_Detection_Arxml
+source_name: "Tiger Detection SW architecture (RiaD, ARXML mapping)"
+sourceType: riad_model
+project_dir: ".."
+model: "TigerDetectionArxml"
+files:
+  include:
+    - "7-sw-arch-riad/**/*.riad"
+  exclude: []
+profiles: []
+fail_on: error

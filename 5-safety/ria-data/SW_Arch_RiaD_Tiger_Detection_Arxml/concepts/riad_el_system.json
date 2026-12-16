@@ -1,0 +1,3 @@
+[
+{"attributes":{"column":1,"line":44,"name":"TigerDetectionSW","qualified_name":"TigerDetectionSW","short_name":"tds","source_file":"7-sw-arch-riad/TigerDetectionArchitecture.riad","stable_path":"TigerDetectionSW","type":"System"},"concept":"riad_el_system","metamodel":"RiaD_sw_arch_riad_tiger_detection_arxml","namespace":"SW_Arch_RiaD_Tiger_Detection_Arxml"}
+]

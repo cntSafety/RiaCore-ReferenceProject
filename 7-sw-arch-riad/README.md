@@ -4,7 +4,9 @@ This folder holds the intended software architecture of the C code in
 `../6-sw-impl-c`, written in RiaD (RiaCore Architecture Description). A
 reflexion analysis compares this model with a code graph of that code. It
 reports, for every pair of architecture elements, whether the observed
-dependencies match the model.
+dependencies match the model. The model `TigerDetectionArxml` checks the same
+architecture against the AUTOSAR software architecture in `../4-sw-arch-arxml`
+instead (see [Checking the ARXML](#checking-the-arxml)).
 
 ## Files
 
@@ -14,7 +16,9 @@ dependencies match the model.
 | `TigerDetectionArchitecture.riad` | `PARTIAL USER MODEL` | System `TigerDetectionSW<tds>` with the domains Application, Services, Platform and Maintenance and their components. It also holds `contains` facts (`(.)-[contains]->(*)` and explicit ones), signals and `sends` facts with items. It asserts which libraries are imported. |
 | `TigerDetectionStrict.riad` | `USER MODEL` | The strict model, described below. |
 | `TigerDetectionPermissive.riad` | `USER MODEL` | Imports `RiaD[permissive]`, which permits every component-to-component dependency. It has the same partial and mappings as the strict model, the two `DEFINE EXISTS` and the two `ASSERT NOT`, and no own `DEFINE`. |
-| `expected-reflexion.json` | data | The exact expected reflexion result for 6 runs. |
+| `TigerDetectionArxml.riad` | `USER MODEL` | The same partial, mapped to the AUTOSAR paths of `../4-sw-arch-arxml`: bottom-up by RiaD statements in the ARXML, top-down by globs. Its rules are adapted to the dependencies an assembly connector expresses. |
+| `expected-reflexion.json` | data | The exact expected reflexion result for 6 runs against the code. |
+| `expected-reflexion-arxml.json` | data | The exact expected reflexion result of `TigerDetectionArxml` against the ARXML import (run `arxml`). |
 
 The strict model contains:
 
@@ -51,7 +55,11 @@ node packages/riad-language/dist/cli.js check --root qualification/ref-project -
 node packages/riad-language/dist/cli.js check --root qualification/ref-project --model TigerDetectionPermissive
 ```
 
-All three report no diagnostic. The `reflexion` command takes implementation
+```
+node packages/riad-language/dist/cli.js check --root qualification/ref-project --model TigerDetectionArxml
+```
+
+All four report no diagnostic. The `reflexion` command takes implementation
 facts (`--facts facts.json`). In RiaCore these come from the CGraph or
 Codegraph importer run over `../6-sw-impl-c` (see
 `../6-sw-impl-c/README.md`).
@@ -134,3 +142,35 @@ are RiaCore's: the occurrence counts the code graph records per relationship
 are summed (see `interpretations`). Its `interpretations` section lists the readings of the concept
 it relies on. If a `.riad` file is edited above a statement, the line numbers
 in the file move.
+
+## Checking the ARXML
+
+`TigerDetectionArxml` reads RiaD statements from the ARXML with
+`IMPORT MODEL FROM "4-sw-arch-arxml/**/*.arxml"`. An AUTOSAR element carries
+them in a special data group, one statement per `SD`:
+
+```xml
+<APPLICATION-SW-COMPONENT-TYPE>
+  <SHORT-NAME>Fusion</SHORT-NAME>
+  <ADMIN-DATA><SDGS><SDG GID="RiaD">
+    <SD>MAP tds::Services::Fusion TO .;</SD>
+  </SDG></SDGS></ADMIN-DATA>
+```
+
+An XML comment that starts with `@riad` works as well. In an ARXML file `.`
+is the AUTOSAR element that carries the statement, with every element below it
+in the AUTOSAR path (its ports, for example), and `..` is the element around
+it. Such a mapping wins over a glob. `../4-sw-arch-arxml/generate_arxml.py`
+writes the statements (`RIAD_ANNOTATIONS`); OperatorInterface has none and is
+mapped by a glob in the model.
+
+The implementation side is the ARXML namespace `SW_Arch_Arxml_Tiger_Detection`
+of the AUTOSAR importer. Each assembly connector is a dependency of the SWC of
+its requester port on the SWC of its provider port; a client-server connector
+is observed as a call (every interface of this example is sender-receiver). A
+component prototype counts as its SWC type.
+`expected-reflexion-arxml.json` lists the expected edges and findings; it was
+derived by hand from the model and the connectors of `ComponentTypes.arxml` and
+is compared by `qualification/riad-reflexion` (feature test
+`arxml-reflexion`). In the workspace `5-safety` the analysis is
+`SW_Reflexion_Arxml_Tiger_Detection` (see the README of the repository root).
